@@ -1,5 +1,5 @@
 # Eispinguin
-Last Updated: November 23, 2026
+Last Updated: November 29, 2026
 
 ## Introduction
 A penguin sees a UFO go over his home and wants to investigate.
@@ -18,8 +18,7 @@ for more information.
 Then, you need to go to the same folder as the Project.xml and
 use the command `lime test linux -debug`
 
-`linux` can be switched to `windows` or `mac`, however, those
-are NOT tested and may have issues with the level editor!
+`linux` can be switched to `windows` or `mac`.
 
 `html5` is somewhat supported, however, the level editor won't
 work properly there (It can't save / load in on html5) and is 
