@@ -118,13 +118,13 @@
             "id": "snow",
             "name": "Snow",
             "image": "assets/images/groundpieces/ice/snow.png",
-            "type": "transparent"
+            "type": "ground"
         },
         {
             "id": "snow-icicle",
             "name": "Snow (With Icicles)",
             "image": "assets/images/groundpieces/ice/snow-icicle.png",
-            "type": "transparent"
+            "type": "ground"
         },
         {
             "id": "grass1",

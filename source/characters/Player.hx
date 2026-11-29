@@ -27,6 +27,7 @@ class Player extends EPSprite
 {
     // Movement
     public var walkSpeed:Float = 200;
+    public var duckWalkSpeed:Float = 100;
     public var groundAcceleration:Float = 900;
     public var groundDeceleration:Float = 1100;
     public var jumpSpeed:Float = 500;
@@ -93,42 +94,32 @@ class Player extends EPSprite
 
         moveDirection = 0;
 
-        if (!(isDucking && onGround))
+        if (FlxG.keys.pressed.LEFT)
         {
-            if (FlxG.keys.pressed.LEFT)
-            {
-                moveDirection = -1;
-                faceDirection = -1;
-                flipX = true;
-            }
-
-            if (FlxG.keys.pressed.RIGHT)
-            {
-                moveDirection = 1;
-                faceDirection = 1;
-                flipX = false;
-            }
+            moveDirection = -1;
+            faceDirection = -1;
+            flipX = true;
         }
 
-        var targetVelocityX = moveDirection * walkSpeed;
+        if (FlxG.keys.pressed.RIGHT)
+        {
+            moveDirection = 1;
+            faceDirection = 1;
+            flipX = false;
+        }
 
-        if (isDucking && onGround)
+        var targetVelocityX = isDucking ? moveDirection * duckWalkSpeed : moveDirection * walkSpeed;
+
+        if (moveDirection != 0)
+        {
+            velocityX = approach(velocityX, targetVelocityX, groundAcceleration * elapsed);
+        }
+        else
         {
             velocityX = approach(velocityX, 0, groundDeceleration * elapsed);
         }
-        else 
-        {
-            if (moveDirection != 0)
-            {
-                velocityX = approach(velocityX, targetVelocityX, groundAcceleration * elapsed);
-            }
-            else
-            {
-                velocityX = approach(velocityX, 0, groundDeceleration * elapsed);
-            }
-        }
 
-        var touchingGround = physics.isGrounded(this, 2);
+        var touchingGround = physics.isGrounded(this, 2); // what
 
         if (FlxG.keys.pressed.DOWN && touchingGround)
         {

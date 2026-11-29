@@ -29,6 +29,13 @@ typedef TerrainMoveResult =
     var hitCeiling:Bool;
 }
 
+typedef TerrainPushOutResult =
+{
+    var movedX:Float;
+    var movedY:Float;
+    var success:Bool;
+}
+
 class TerrainPhysics
 {
     static inline var epsilon:Float = 0.0001;
@@ -39,8 +46,10 @@ class TerrainPhysics
     public var maxFallSpeed:Float = 500;
 
     public var maxStepUp:Int = 12;
-    public var maxStepDown:Int = 12;
-    public var groundSnapDistance:Int = 6;
+    public var maxStepDown:Int = 6;
+    public var groundSnapDistance:Int = 3;
+
+    public var maxPushOutDistance:Int = 24;
 
     public function new(terrain:TerrainManager)
     {
@@ -56,6 +65,29 @@ class TerrainPhysics
         if (elapsed <= 0)
         {
             return {velocityX: velocityX, velocityY: velocityY, grounded: isGrounded(object, groundSnapDistance), hitWall: false, hitCeiling: false};
+        }
+
+        var pushOut = resolvePenetration(object);
+
+        if (pushOut.success)
+        {
+            if (Math.abs(pushOut.movedX) > epsilon)
+            {
+                velocityX = 0;
+                hitWall = true;
+            }
+
+            if (Math.abs(pushOut.movedY) > epsilon)
+            {
+                velocityY = 0;
+
+                if (pushOut.movedY > 0)
+                {
+                    hitCeiling = true;
+                }
+
+                grounded = isGrounded(object, groundSnapDistance);
+            }
         }
 
         if (velocityY >= 0)
@@ -397,5 +429,57 @@ class TerrainPhysics
         }
 
         return true;
+    }
+
+    function resolvePenetration(object:FlxObject):TerrainPushOutResult
+    {
+        var originalX = object.x;
+        var originalY = object.y;
+
+        if (canOccupy(originalX, originalY, object.width, object.height))
+        {
+            return {movedX: 0, movedY: 0, success: true};
+        }
+
+        var bestX = originalX;
+        var bestY = originalY;
+
+        var bestDistance:Float = 1e30;
+
+        var limit = maxPushOutDistance;
+
+        for (dy in -limit...(limit + 1))
+        {
+            for (dx in -limit...(limit + 1))
+            {
+                var candidateX = originalX + dx;
+                var candidateY = originalY + dy;
+
+                if (!canOccupy(candidateX, candidateY, object.width, object.height))
+                {
+                    continue;
+                }
+
+                var distance = dx * dx + dy * dy;
+
+                if (distance < bestDistance || (distance == bestDistance && dy < bestY - originalY))
+                {
+                    bestDistance = distance;
+
+                    bestX = candidateX;
+                    bestY = candidateY;
+                }
+            }
+        }
+
+        if (bestDistance == 1e30)
+        {
+            return {movedX: 0, movedY: 0, success: false};
+        }
+
+        object.x = bestX;
+        object.y = bestY;
+
+        return {movedX: bestX - originalX, movedY: bestY - originalY, success: true};
     }
 }

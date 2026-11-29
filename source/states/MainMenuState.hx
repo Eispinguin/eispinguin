@@ -47,7 +47,8 @@ class MainMenuState extends FlxState
 
         FlxG.timeScale = 1.0;
 
-        if (FlxG.sound.music != null) // Check if song is playing, if it is, stop song. This if statement is here just to avoid a really weird crash
+        // Check if song is playing, if it is, stop song. This if statement is here just to avoid a really weird crash
+        if (FlxG.sound.music != null)
         {
             FlxG.sound.music.stop();
         }
@@ -110,13 +111,12 @@ class MainMenuState extends FlxState
 
         menuItems.forEach(function(item:FlxText)
         {
-            item.x = (menuBox.x + menuBox.width * 0.5) - item.width * 0.5;
-            item.y = currentY;
+            item.x = Math.round((menuBox.x + menuBox.width * 0.5) - item.width * 0.5);
+            item.y = Math.round(currentY);
             item.font = "assets/fonts/Arimo-Regular.ttf";
             item.setBorderStyle(OUTLINE, 0xFF000000, 1);
-            item.antialiasing = true;
 
-            currentY += item.height + itemSpacing;
+            currentY += Math.ceil(item.height) + itemSpacing;
         });
 
         updateVisuals();
