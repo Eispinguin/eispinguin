@@ -52,6 +52,8 @@ class LevelDocument
     public var width:Int;
     public var height:Int;
 
+    public var levelName:String = "";
+
     public var playerX:Float = 64;
     public var playerY:Float = 64;
 
@@ -71,9 +73,15 @@ class LevelDocument
 
     public static function fromJson(content:String):LevelDocument
     {
-        var root:Dynamic = Json.parse(content);
+        var root = Json.parse(content);
         var document = new LevelDocument(Std.int(root.width), Std.int(root.height));
-        var player:Dynamic = Reflect.field(root, "player");
+        var name = Reflect.field(root, "levelName");
+        var player = Reflect.field(root, "player");
+
+        if (name != null)
+        {
+            document.levelName = name;
+        }
 
         if (player != null)
         {
@@ -139,6 +147,6 @@ class LevelDocument
             objectData.push({id: object.id, x: object.x, y: object.y});
         }
 
-        return Json.stringify({width: width, height: height, player: {x: playerX, y: playerY}, music: music, pieces: pieceData, objects: objectData, gradientTop: gradientTop, gradientBottom: gradientBottom}, null, "  ");
+        return Json.stringify({width: width, height: height, levelName: levelName, player: {x: playerX, y: playerY}, music: music, pieces: pieceData, objects: objectData, gradientTop: gradientTop, gradientBottom: gradientBottom}, null, "  ");
     }
 }

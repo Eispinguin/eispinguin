@@ -254,6 +254,7 @@ class Player extends EPSprite
             return;
         }
         
+        Global.restart = true;
         FlxG.resetState();
     }
 

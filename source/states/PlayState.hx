@@ -17,6 +17,7 @@
 
 package states;
 
+import states.substates.LevelIntro;
 import characters.Player;
 import collision.GroundPiece;
 import collision.TerrainManager;
@@ -99,7 +100,6 @@ class PlayState extends FlxState
 		addLevelGradient(document);
 
 		terrain.addPieces(pieces);
-
 		add(terrain.sprite);
 
 		terrainPhysics = new TerrainPhysics(terrain);
@@ -129,13 +129,16 @@ class PlayState extends FlxState
 		FlxG.camera.setScrollBoundsRect(0, 0, terrain.width, terrain.height, true);
 		FlxG.worldBounds.set(0, 0, terrain.width, terrain.height);
 
-		if (document.music != null && document.music != "")
+		Global.levelName = document.levelName;
+		Global.currentSong = document.music;
+
+		if (!Global.restart && !editorPlaytest)
 		{
-			FlxG.sound.playMusic(document.music, 1.0, true);
+			openSubState(new LevelIntro(FlxColor.BLACK));
 		}
-		else if (FlxG.sound.music != null)
+		else
 		{
-			FlxG.sound.music.stop();
+			Global.restart = false;
 		}
 	}
 

@@ -25,8 +25,12 @@ class Global
 {
     public static var PS:PlayState;
 
+    public static var levelName:String = "";
     public static var levels:Array<String>;
-    public static var currentLevel = 0;
+    public static var currentLevel:Int = 0;
+    public static var restart:Bool = false;
+
+    public static var currentSong:String = "";
 
     public static function loadLevels()
     {
