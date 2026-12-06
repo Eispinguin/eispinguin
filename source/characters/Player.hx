@@ -79,6 +79,10 @@ class Player extends EPSprite
 
     override public function updateMovement(elapsed:Float)
     {
+        duckKey = FlxG.keys.pressed.DOWN;
+        moveRightKey = FlxG.keys.pressed.RIGHT;
+        moveLeftKey = FlxG.keys.pressed.LEFT;
+
         super.updateMovement(elapsed);
 
         // Timers below!
@@ -97,14 +101,14 @@ class Player extends EPSprite
 
         moveDirection = 0;
 
-        if (FlxG.keys.pressed.LEFT)
+        if (moveLeftKey)
         {
             moveDirection = -1;
             faceDirection = -1;
             flipX = true;
         }
 
-        if (FlxG.keys.pressed.RIGHT)
+        if (moveRightKey)
         {
             moveDirection = 1;
             faceDirection = 1;
@@ -124,11 +128,11 @@ class Player extends EPSprite
 
         var touchingGround = physics.isGrounded(this, 2); // what
 
-        if (FlxG.keys.pressed.DOWN && touchingGround)
+        if (duckKey && touchingGround)
         {
             setDucking(true);
         }
-        else if (!FlxG.keys.pressed.DOWN && isDucking)
+        else if (!duckKey && isDucking)
         {
             setDucking(false);
         }
