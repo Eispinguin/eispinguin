@@ -26,6 +26,9 @@ import flixel.FlxG;
 class Player extends EPSprite
 {
     // Movement
+    public var duckKey = FlxG.keys.pressed.DOWN;
+    public var moveRightKey = FlxG.keys.pressed.RIGHT;
+    public var moveLeftKey = FlxG.keys.pressed.LEFT;
     public var walkSpeed:Float = 200;
     public var duckWalkSpeed:Float = 100;
     public var groundAcceleration:Float = 900;
@@ -76,6 +79,10 @@ class Player extends EPSprite
 
     override public function updateMovement(elapsed:Float)
     {
+        duckKey = FlxG.keys.pressed.DOWN;
+        moveRightKey = FlxG.keys.pressed.RIGHT;
+        moveLeftKey = FlxG.keys.pressed.LEFT;
+
         super.updateMovement(elapsed);
 
         // Timers below!
@@ -94,14 +101,14 @@ class Player extends EPSprite
 
         moveDirection = 0;
 
-        if (FlxG.keys.pressed.LEFT)
+        if (moveLeftKey)
         {
             moveDirection = -1;
             faceDirection = -1;
             flipX = true;
         }
 
-        if (FlxG.keys.pressed.RIGHT)
+        if (moveRightKey)
         {
             moveDirection = 1;
             faceDirection = 1;
@@ -121,11 +128,11 @@ class Player extends EPSprite
 
         var touchingGround = physics.isGrounded(this, 2); // what
 
-        if (FlxG.keys.pressed.DOWN && touchingGround)
+        if (duckKey && touchingGround)
         {
             setDucking(true);
         }
-        else if (!FlxG.keys.pressed.DOWN && isDucking)
+        else if (!duckKey && isDucking)
         {
             setDucking(false);
         }
@@ -253,7 +260,7 @@ class Player extends EPSprite
             FlxG.switchState(() -> new LevelEditorState(Global.PS.editorLevelPath, Global.PS.editorSavePath, Global.PS.editorPlaytestJson, Global.PS.editorHistory, Global.PS.editorCurrentFilePath));
             return;
         }
-        
+
         Global.restart = true;
         FlxG.resetState();
     }
