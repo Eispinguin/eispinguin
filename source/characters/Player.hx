@@ -26,6 +26,9 @@ import flixel.FlxG;
 class Player extends EPSprite
 {
     // Movement
+    public var duckKey = FlxG.keys.pressed.DOWN;
+    public var moveRightKey = FlxG.keys.pressed.RIGHT;
+    public var moveLeftKey = FlxG.keys.pressed.LEFT;
     public var walkSpeed:Float = 200;
     public var duckWalkSpeed:Float = 100;
     public var groundAcceleration:Float = 900;
@@ -253,7 +256,7 @@ class Player extends EPSprite
             FlxG.switchState(() -> new LevelEditorState(Global.PS.editorLevelPath, Global.PS.editorSavePath, Global.PS.editorPlaytestJson, Global.PS.editorHistory, Global.PS.editorCurrentFilePath));
             return;
         }
-        
+
         Global.restart = true;
         FlxG.resetState();
     }
