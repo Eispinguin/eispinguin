@@ -18,6 +18,8 @@
 
 package states;
 
+import flixel.group.FlxGroup;
+import flixel.ui.FlxBar;
 import editor.LevelEditorState;
 import flixel.FlxG;
 import flixel.FlxSprite;
@@ -30,9 +32,12 @@ class MainMenuState extends FlxState
 {
     var menuBox:FlxSprite;
     var logo:FlxSprite;
+    var creditsMenu:FlxSprite;
 
     var menuItems:FlxTypedGroup<FlxText>;
+    var creditsItems:FlxTypedGroup<FlxText>;
     var options:Array<String> = [];
+    var contributors:Array<String> = [];
     var currentSelected:Int = 0;
 
     override public function create()
@@ -40,10 +45,12 @@ class MainMenuState extends FlxState
         super.create();
 
         #if sys
-        options = ["Start Game", "Level Editor", "Quit"];
+        options = ["Start Game", "Level Editor", "Credits", "Quit"];
         #else
         options = ["Start Game"];
         #end
+
+        contributors = ["Vaesea", "AnatolyStev", "Berkay Aziz Şen"];
 
         FlxG.timeScale = 1.0;
 
@@ -71,11 +78,21 @@ class MainMenuState extends FlxState
         menuItems = new FlxTypedGroup<FlxText>();
         add(menuItems);
 
+		creditsMenu = new FlxSprite();
+        add(creditsMenu);
+		creditsMenu.visible = false;
+
+        creditsItems = new FlxTypedGroup<FlxText>();
+        add(creditsItems);
+        creditsItems.visible = false;
+
         var paddingX:Int = 32;
         var paddingY:Int = 16;
         var itemSpacing:Int = 12;
         var maxWidth:Float = 0;
+        var creditsMaxWidth:Float = 0;
         var totalHeight:Float = 0;
+        var creditsTotalHeight:Float = 0;
 
         for (i in 0...options.length)
         {
@@ -100,6 +117,31 @@ class MainMenuState extends FlxState
             }
         }
 
+        for (i in 0...contributors.length)
+        {
+            var item = new FlxText(0, 0, 0, contributors[i], 16);
+            item.ID = i;
+            item.font = "assets/fonts/Arimo-Regular.ttf";
+            item.setBorderStyle(OUTLINE, 0xFF000000, 1);
+            item.antialiasing = true;
+
+            creditsItems.add(item);
+
+            if (item.width > creditsMaxWidth)
+            {
+                creditsMaxWidth = item.width;
+            }
+
+            creditsTotalHeight += item.height;
+
+            if (i < contributors.length - 1)
+            {
+                creditsTotalHeight += itemSpacing;
+            }
+        }
+
+        
+
         var boxWidth:Int = Math.ceil(maxWidth + (paddingX * 2));
         var boxHeight:Int = Math.ceil(totalHeight + (paddingY * 2));
 
@@ -107,7 +149,12 @@ class MainMenuState extends FlxState
         menuBox.screenCenter(X);
         menuBox.y = (FlxG.height * 0.5) + (menuBox.height * 0.5);
 
+        creditsMenu.makeGraphic(boxWidth, boxHeight, FlxColor.fromRGB(200, 225, 255, 150));
+        creditsMenu.screenCenter(X);
+        creditsMenu.y = logo.y;
+
         var currentY:Float = menuBox.y + paddingY;
+        var creditsCurrentY:Float = creditsMenu.y + paddingY;
 
         menuItems.forEach(function(item:FlxText)
         {
@@ -117,6 +164,16 @@ class MainMenuState extends FlxState
             item.setBorderStyle(OUTLINE, 0xFF000000, 1);
 
             currentY += Math.ceil(item.height) + itemSpacing;
+        });
+
+        creditsItems.forEach(function(item:FlxText)
+        {
+            item.x = Math.round((creditsMenu.x + creditsMenu.width * 0.5) - item.width * 0.5);
+            item.y = Math.round(creditsCurrentY);
+            item.font = "assets/fonts/Arimo-Regular.ttf";
+            item.setBorderStyle(OUTLINE, 0xFF000000, 1);
+
+            creditsCurrentY += Math.ceil(item.height) + itemSpacing;
         });
 
         updateVisuals();
@@ -198,6 +255,17 @@ class MainMenuState extends FlxState
             case 1:
                 FlxG.switchState(() -> new LevelEditorState("assets/data/levels/blank.json", "levels/level1.json"));
             case 2:
+                if (!creditsMenu.visible == true)
+                {
+                creditsItems.visible = true;
+                creditsMenu.visible = true;
+                }
+                else 
+                {
+                creditsItems.visible = false;
+                creditsMenu.visible = false;
+                }
+            case 3:
                 Sys.exit(0);
         }
         #else
