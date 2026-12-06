@@ -17,6 +17,7 @@
 
 package editor;
 
+import haxe.io.Path;
 import flixel.text.FlxText;
 import flixel.text.FlxInputText;
 import collision.GroundPiece;
@@ -46,6 +47,7 @@ class LevelEditorState extends FlxState
 
     public var levelAssetPath:String;
     public var savePath:String;
+    public var levelName:String;
 
     var initialJson:Null<String>;
 
@@ -129,6 +131,8 @@ class LevelEditorState extends FlxState
 
     var gradientTopInput:FlxInputText;
     var gradientBottomInput:FlxInputText;
+    var levelNameInput:FlxInputText;
+    var levelNameLabelText:String;
 
     public function new(levelAssetPath:String, savePath:String, ?initialJson:String, ?existingHistory:EditorHistory, ?currentFilePath:String)
     {
@@ -1301,7 +1305,9 @@ class LevelEditorState extends FlxState
     {
         if (currentFilePath != null && currentFilePath != "")
         {
-            saveToPath(currentFilePath);
+            var dir = Path.directory(currentFilePath);
+            var finalPath = Path.join([dir, levelName]);
+            saveToPath(finalPath);
         }
         else
         {
@@ -1317,8 +1323,8 @@ class LevelEditorState extends FlxState
         fileDialog.onSelect.add(function(path:String)
         {
             fileDialog = null;
-
-            var finalPath = path;
+            var dir = Path.directory(path);
+            var finalPath = Path.join([dir, levelName]);
 
             if (!StringTools.endsWith(finalPath.toLowerCase(), ".json"))
             {
@@ -1375,6 +1381,7 @@ class LevelEditorState extends FlxState
     {
         document.gradientTop = normaliseGradientColor(document.gradientTop);
         document.gradientBottom = normaliseGradientColor(document.gradientBottom);
+
 
         if (levelGradient != null && displayedGradientBottom == document.gradientBottom && displayedGradientTop == document.gradientTop)
         {
@@ -1829,42 +1836,55 @@ class LevelEditorState extends FlxState
 
         var topLabel = new FlxText(sidebarX + 8, labelY, 94, "Top Colour", 14);
         var bottomLabel = new FlxText(sidebarX + 108, labelY, 94, "Bottom Colour", 14);
+        var levelNameLabel = new FlxText(sidebarX + 8, labelY - 100, 94, levelNameLabelText, 14);
 
         topLabel.font = "assets/fonts/Arimo-Regular.ttf";
         bottomLabel.font = "assets/fonts/Arimo-Regular.ttf";
+        levelNameLabel.font = "assets/fonts/Arimo-Regular.ttf";
 
         topLabel.antialiasing = true;
         bottomLabel.antialiasing = true;
+        levelNameLabel.antialiasing = true;
 
         topLabel.setBorderStyle(OUTLINE, 0xFF000000, 1);
         bottomLabel.setBorderStyle(OUTLINE, 0xFF000000, 1);
+        levelNameLabel.setBorderStyle(OUTLINE, 0xFF000000, 1);
 
         addFixedSprite(topLabel);
         addFixedSprite(bottomLabel);
+        addFixedSprite(levelNameLabel);
 
         gradientTopInput = new FlxInputText(sidebarX + 8, inputY, 94, document.gradientTop, 14, FlxColor.BLACK, FlxColor.WHITE);
         gradientBottomInput = new FlxInputText(sidebarX + 108, inputY, 94, document.gradientBottom, 14, FlxColor.BLACK, FlxColor.WHITE);
+        levelNameInput = new FlxInputText(sidebarX + 8, inputY - 100, 94, "Level Name", 14, FlxColor.BLACK, FlxColor.WHITE);
 
         gradientTopInput.maxChars = 10;
         gradientBottomInput.maxChars = 10;
+        levelNameInput.maxChars = 10;
 
         gradientTopInput.multiline = false;
         gradientBottomInput.multiline = false;
+        levelNameInput.multiline = false;
 
         gradientTopInput.background = true;
         gradientBottomInput.background = true;
+        levelNameInput.background = true;
 
         gradientTopInput.fieldBorderColor = FlxColor.BLACK;
         gradientBottomInput.fieldBorderColor = FlxColor.BLACK;
+        levelNameInput.fieldBorderColor = FlxColor.BLACK;
 
         gradientTopInput.fieldBorderThickness = 1;
         gradientBottomInput.fieldBorderThickness = 1;
+        levelNameInput.fieldBorderThickness = 1;
 
         gradientTopInput.font = "assets/fonts/Arimo-Regular.ttf";
         gradientBottomInput.font = "assets/fonts/Arimo-Regular.ttf";
+        levelNameInput.font = "assets/fonts/Arimo-Regular.ttf";
 
         gradientTopInput.antialiasing = true;
         gradientBottomInput.antialiasing = true;
+        levelNameInput.antialiasing = true;
 
         gradientTopInput.onEnter.add(function(text:String)
         {
@@ -1876,8 +1896,14 @@ class LevelEditorState extends FlxState
             applyGradientColor(false, text);
         });
 
+        levelNameInput.onEnter.add(function(text:String)
+        {
+            levelName = text;
+        });
+
         addFixedSprite(gradientTopInput);
         addFixedSprite(gradientBottomInput);
+        addFixedSprite(levelNameInput);
     }
 
     function applyGradientColor(isTop:Bool, value:String)
@@ -1955,6 +1981,11 @@ class LevelEditorState extends FlxState
         if (gradientBottomInput != null)
         {
             gradientBottomInput.text = document.gradientBottom;
+        }
+
+        if (levelNameInput != null)
+        {
+            levelName = levelNameInput.text;
         }
     }
 }
