@@ -1,6 +1,4 @@
 # Eispinguin
-Last Updated: November 29, 2026
-
 ## Introduction
 A penguin sees a UFO go over his home and wants to investigate.
 
