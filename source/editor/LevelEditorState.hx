@@ -17,7 +17,6 @@
 
 package editor;
 
-import haxe.io.Path;
 import flixel.text.FlxText;
 import flixel.text.FlxInputText;
 import collision.GroundPiece;
@@ -47,7 +46,6 @@ class LevelEditorState extends FlxState
 
     public var levelAssetPath:String;
     public var savePath:String;
-    public var levelName:String;
 
     var initialJson:Null<String>;
 
@@ -129,13 +127,11 @@ class LevelEditorState extends FlxState
 
     var musicLabel:FlxText;
 
+    var levelName:String = "";
+
     var gradientTopInput:FlxInputText;
     var gradientBottomInput:FlxInputText;
     var levelNameInput:FlxInputText;
-    var levelNameLabelText = "Level Name";
-    var levelNameLabel:FlxText;
-    var labelY = FlxG.height - 114;
-    var inputY = FlxG.height - 95;
 
     public function new(levelAssetPath:String, savePath:String, ?initialJson:String, ?existingHistory:EditorHistory, ?currentFilePath:String)
     {
@@ -1247,15 +1243,14 @@ class LevelEditorState extends FlxState
 
     function loadLevelFromPath(path:String)
     {
-        #if sys
+        
+        #if sys 
         try
         {
             var json = sys.io.File.getContent(path);
             var loadedDocument = LevelDocument.fromJson(json);
-            var pathWithoutDirectory = Path.withoutDirectory(path);
-            var fileNameWithoutExtension = Path.withoutExtension(pathWithoutDirectory);
-            levelNameInput.text = fileNameWithoutExtension;
-            
+            var name = loadedDocument.getName();
+            levelName = name;
 
             if (loadedDocument.width < 1 || loadedDocument.height < 1)
             {
@@ -1312,9 +1307,7 @@ class LevelEditorState extends FlxState
     {
         if (currentFilePath != null && currentFilePath != "")
         {
-            var dir = Path.directory(currentFilePath);
-            var finalPath = Path.join([dir, levelName]);
-            saveToPath(finalPath);
+            saveToPath(currentFilePath);
         }
         else
         {
@@ -1330,8 +1323,8 @@ class LevelEditorState extends FlxState
         fileDialog.onSelect.add(function(path:String)
         {
             fileDialog = null;
-            var dir = Path.directory(path);
-            var finalPath = Path.join([dir, levelName]);
+
+            var finalPath = path;
 
             if (!StringTools.endsWith(finalPath.toLowerCase(), ".json"))
             {
@@ -1363,6 +1356,8 @@ class LevelEditorState extends FlxState
         #if sys
         try
         {
+            document.setName(levelName);
+
             var json = document.toJson();
 
             sys.io.File.saveContent(path, json);
@@ -1388,7 +1383,6 @@ class LevelEditorState extends FlxState
     {
         document.gradientTop = normaliseGradientColor(document.gradientTop);
         document.gradientBottom = normaliseGradientColor(document.gradientBottom);
-
 
         if (levelGradient != null && displayedGradientBottom == document.gradientBottom && displayedGradientTop == document.gradientTop)
         {
@@ -1843,7 +1837,7 @@ class LevelEditorState extends FlxState
 
         var topLabel = new FlxText(sidebarX + 8, labelY, 94, "Top Colour", 14);
         var bottomLabel = new FlxText(sidebarX + 108, labelY, 94, "Bottom Colour", 14);
-        levelNameLabel = new FlxText(sidebarX + 8, labelY - 100, 94, levelNameLabelText, 14);
+        var levelNameLabel = new FlxText(sidebarX + 58, labelY + 50, 94, "Level Name", 14);
 
         topLabel.font = "assets/fonts/Arimo-Regular.ttf";
         bottomLabel.font = "assets/fonts/Arimo-Regular.ttf";
@@ -1863,11 +1857,11 @@ class LevelEditorState extends FlxState
 
         gradientTopInput = new FlxInputText(sidebarX + 8, inputY, 94, document.gradientTop, 14, FlxColor.BLACK, FlxColor.WHITE);
         gradientBottomInput = new FlxInputText(sidebarX + 108, inputY, 94, document.gradientBottom, 14, FlxColor.BLACK, FlxColor.WHITE);
-        levelNameInput = new FlxInputText(sidebarX + 8, inputY - 100, 94, "Level Name", 14, FlxColor.BLACK, FlxColor.WHITE);
+        levelNameInput = new FlxInputText(sidebarX + 58, inputY + 50, 94, levelName, 14, FlxColor.BLACK, FlxColor.WHITE);
 
         gradientTopInput.maxChars = 10;
         gradientBottomInput.maxChars = 10;
-        levelNameInput.maxChars = 10;
+        levelNameInput.maxChars = 30;
 
         gradientTopInput.multiline = false;
         gradientBottomInput.multiline = false;
@@ -1905,8 +1899,9 @@ class LevelEditorState extends FlxState
 
         levelNameInput.onEnter.add(function(text:String)
         {
-            levelName = text;
+            levelName = levelNameInput.text;
         });
+        
 
         addFixedSprite(gradientTopInput);
         addFixedSprite(gradientBottomInput);
@@ -1992,7 +1987,7 @@ class LevelEditorState extends FlxState
 
         if (levelNameInput != null)
         {
-            levelName = levelNameInput.text;
+            levelNameInput.text = levelName;
         }
     }
 }
