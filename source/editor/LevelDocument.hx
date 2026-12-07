@@ -132,6 +132,10 @@ class LevelDocument
         return document;
     }
 
+    public function setName(name:String) {
+        levelName = name;
+    }
+
     public function toJson():String
     {
         var pieceData:Array<Dynamic> = [];
@@ -149,4 +153,9 @@ class LevelDocument
 
         return Json.stringify({width: width, height: height, levelName: levelName, player: {x: playerX, y: playerY}, music: music, pieces: pieceData, objects: objectData, gradientTop: gradientTop, gradientBottom: gradientBottom}, null, "  ");
     }
+
+    public function getName() {
+        return levelName;
+    }
+
 }
