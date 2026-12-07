@@ -132,7 +132,10 @@ class LevelEditorState extends FlxState
     var gradientTopInput:FlxInputText;
     var gradientBottomInput:FlxInputText;
     var levelNameInput:FlxInputText;
-    var levelNameLabelText:String;
+    var levelNameLabelText = "Level Name";
+    var levelNameLabel:FlxText;
+    var labelY = FlxG.height - 114;
+    var inputY = FlxG.height - 95;
 
     public function new(levelAssetPath:String, savePath:String, ?initialJson:String, ?existingHistory:EditorHistory, ?currentFilePath:String)
     {
@@ -1249,6 +1252,10 @@ class LevelEditorState extends FlxState
         {
             var json = sys.io.File.getContent(path);
             var loadedDocument = LevelDocument.fromJson(json);
+            var pathWithoutDirectory = Path.withoutDirectory(path);
+            var fileNameWithoutExtension = Path.withoutExtension(pathWithoutDirectory);
+            levelNameInput.text = fileNameWithoutExtension;
+            
 
             if (loadedDocument.width < 1 || loadedDocument.height < 1)
             {
@@ -1836,7 +1843,7 @@ class LevelEditorState extends FlxState
 
         var topLabel = new FlxText(sidebarX + 8, labelY, 94, "Top Colour", 14);
         var bottomLabel = new FlxText(sidebarX + 108, labelY, 94, "Bottom Colour", 14);
-        var levelNameLabel = new FlxText(sidebarX + 8, labelY - 100, 94, levelNameLabelText, 14);
+        levelNameLabel = new FlxText(sidebarX + 8, labelY - 100, 94, levelNameLabelText, 14);
 
         topLabel.font = "assets/fonts/Arimo-Regular.ttf";
         bottomLabel.font = "assets/fonts/Arimo-Regular.ttf";
