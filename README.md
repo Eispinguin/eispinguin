@@ -1,6 +1,4 @@
 # Eispinguin
-Last Updated: November 29, 2026
-
 ## Introduction
 A penguin sees a UFO go over his home and wants to investigate.
 
@@ -30,15 +28,6 @@ If you work on something and make a pull request, feel free to update this secti
 - AnatolyStev (Code, Test Level)
 
 ## Development Status
-v0.0.0 has been completed, development has started on v0.0.1.
+v0.0.1 has been completed! It finally contains the credits menu.
 
-As of now, there are only two people working on this project. If
-you want to help, you can do the following things:
-- Art
-- Music
-- Levels
-- Code
-
-There may not be a credits menu right now, but there will be in v0.0.1.
-
-We appreciate anyone wanting to help with the game!
+As always, we appreciate any help with the game.
