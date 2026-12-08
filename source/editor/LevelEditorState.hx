@@ -128,10 +128,12 @@ class LevelEditorState extends FlxState
     var musicLabel:FlxText;
 
     var levelName:String = "";
+    var levelAuthor:String = "";
 
     var gradientTopInput:FlxInputText;
     var gradientBottomInput:FlxInputText;
     var levelNameInput:FlxInputText;
+    var levelAuthorInput:FlxInputText;
 
     public function new(levelAssetPath:String, savePath:String, ?initialJson:String, ?existingHistory:EditorHistory, ?currentFilePath:String)
     {
@@ -1249,8 +1251,12 @@ class LevelEditorState extends FlxState
         {
             var json = sys.io.File.getContent(path);
             var loadedDocument = LevelDocument.fromJson(json);
+
             var name = loadedDocument.getName();
             levelName = name;
+
+            var author = loadedDocument.getAuthor();
+            levelAuthor = author;
 
             if (loadedDocument.width < 1 || loadedDocument.height < 1)
             {
@@ -1357,6 +1363,7 @@ class LevelEditorState extends FlxState
         try
         {
             document.setName(levelName);
+            document.setAuthor(levelAuthor);
 
             var json = document.toJson();
 
@@ -1837,55 +1844,68 @@ class LevelEditorState extends FlxState
 
         var topLabel = new FlxText(sidebarX + 8, labelY, 94, "Top Colour", 14);
         var bottomLabel = new FlxText(sidebarX + 108, labelY, 94, "Bottom Colour", 14);
-        var levelNameLabel = new FlxText(sidebarX + 58, labelY + 50, 94, "Level Name", 14);
+        var levelNameLabel = new FlxText(sidebarX + 8, labelY + 50, 94, "Level Name", 14);
+        var levelAuthorLabel = new FlxText(sidebarX + 108, labelY + 50, 94, "Level Author", 14);
 
         topLabel.font = "assets/fonts/Arimo-Regular.ttf";
         bottomLabel.font = "assets/fonts/Arimo-Regular.ttf";
         levelNameLabel.font = "assets/fonts/Arimo-Regular.ttf";
+        levelAuthorLabel.font = "assets/fonts/Arimo-Regular.ttf";
 
         topLabel.antialiasing = true;
         bottomLabel.antialiasing = true;
         levelNameLabel.antialiasing = true;
+        levelAuthorLabel.antialiasing = true;
 
         topLabel.setBorderStyle(OUTLINE, 0xFF000000, 1);
         bottomLabel.setBorderStyle(OUTLINE, 0xFF000000, 1);
         levelNameLabel.setBorderStyle(OUTLINE, 0xFF000000, 1);
+        levelAuthorLabel.setBorderStyle(OUTLINE, 0xFF000000, 1);
 
         addFixedSprite(topLabel);
         addFixedSprite(bottomLabel);
         addFixedSprite(levelNameLabel);
+        addFixedSprite(levelAuthorLabel);
 
         gradientTopInput = new FlxInputText(sidebarX + 8, inputY, 94, document.gradientTop, 14, FlxColor.BLACK, FlxColor.WHITE);
         gradientBottomInput = new FlxInputText(sidebarX + 108, inputY, 94, document.gradientBottom, 14, FlxColor.BLACK, FlxColor.WHITE);
-        levelNameInput = new FlxInputText(sidebarX + 58, inputY + 50, 94, levelName, 14, FlxColor.BLACK, FlxColor.WHITE);
+        levelNameInput = new FlxInputText(sidebarX + 8, inputY + 50, 94, levelName, 14, FlxColor.BLACK, FlxColor.WHITE);
+        levelAuthorInput = new FlxInputText(sidebarX + 108, inputY + 50, 94, levelAuthor, 14, FlxColor.BLACK, FlxColor.WHITE);
 
         gradientTopInput.maxChars = 10;
         gradientBottomInput.maxChars = 10;
         levelNameInput.maxChars = 30;
+        levelAuthorInput.maxChars = 30;
 
         gradientTopInput.multiline = false;
         gradientBottomInput.multiline = false;
         levelNameInput.multiline = false;
+        levelAuthorInput.multiline = false;
 
         gradientTopInput.background = true;
         gradientBottomInput.background = true;
         levelNameInput.background = true;
+        levelAuthorInput.background = true;
 
         gradientTopInput.fieldBorderColor = FlxColor.BLACK;
         gradientBottomInput.fieldBorderColor = FlxColor.BLACK;
         levelNameInput.fieldBorderColor = FlxColor.BLACK;
+        levelAuthorInput.fieldBorderColor = FlxColor.BLACK;
 
         gradientTopInput.fieldBorderThickness = 1;
         gradientBottomInput.fieldBorderThickness = 1;
         levelNameInput.fieldBorderThickness = 1;
+        levelAuthorInput.fieldBorderThickness = 1;
 
         gradientTopInput.font = "assets/fonts/Arimo-Regular.ttf";
         gradientBottomInput.font = "assets/fonts/Arimo-Regular.ttf";
         levelNameInput.font = "assets/fonts/Arimo-Regular.ttf";
+        levelAuthorInput.font = "assets/fonts/Arimo-Regular.ttf";
 
         gradientTopInput.antialiasing = true;
         gradientBottomInput.antialiasing = true;
         levelNameInput.antialiasing = true;
+        levelAuthorInput.antialiasing = true;
 
         gradientTopInput.onEnter.add(function(text:String)
         {
@@ -1901,11 +1921,17 @@ class LevelEditorState extends FlxState
         {
             levelName = levelNameInput.text;
         });
+
+        levelAuthorInput.onEnter.add(function(text:String)
+        {
+            levelAuthor = levelAuthorInput.text;
+        });
         
 
         addFixedSprite(gradientTopInput);
         addFixedSprite(gradientBottomInput);
         addFixedSprite(levelNameInput);
+        addFixedSprite(levelAuthorInput);
     }
 
     function applyGradientColor(isTop:Bool, value:String)
@@ -1988,6 +2014,11 @@ class LevelEditorState extends FlxState
         if (levelNameInput != null)
         {
             levelNameInput.text = levelName;
+        }
+
+        if (levelAuthorInput != null)
+        {
+            levelAuthorInput.text = levelAuthor;
         }
     }
 }
