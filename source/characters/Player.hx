@@ -253,7 +253,7 @@ class Player extends EPSprite
         }
     }
 
-    function killPlayer()
+    public function killPlayer()
     {
         if (Global.PS.editorPlaytest)
         {
