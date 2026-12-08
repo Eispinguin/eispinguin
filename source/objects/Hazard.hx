@@ -3,7 +3,6 @@ package objects;
 import editor.LevelEditorState;
 import flixel.FlxG;
 import flixel.FlxSprite;
-import states.PlayState;
 
 class Hazard extends FlxSprite
 {
@@ -17,8 +16,8 @@ class Hazard extends FlxSprite
         offset.set(0, 0);
     }
 
-    public function touch() {
-
+    public function touch() 
+    {
         if (!solid)
         {
             return;
@@ -29,9 +28,6 @@ class Hazard extends FlxSprite
         if (Global.PS.editorPlaytest)
         {
             FlxG.switchState(() -> new LevelEditorState(Global.PS.editorLevelPath, Global.PS.editorSavePath, Global.PS.editorPlaytestJson, Global.PS.editorHistory, Global.PS.editorCurrentFilePath));
-            return;
         }
     }
-
 }
-
