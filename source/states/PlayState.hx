@@ -34,6 +34,7 @@ import flixel.group.FlxGroup.FlxTypedGroup;
 import flixel.util.FlxColor;
 import flixel.util.FlxGradient;
 import objects.Goal;
+import objects.Hazard;
 import openfl.Assets;
 import util.GroundPieceDefinition;
 
@@ -115,6 +116,9 @@ class PlayState extends FlxState
 				case "goal":
 					entities.add(new Goal(placement.x + 33, placement.y + 33));
 
+				case "hazard":
+				    entities.add(new Hazard(placement.x, placement.y));
+
 				default:
 					trace("Object unimplemented: " + placement.id);
 			}
@@ -161,6 +165,12 @@ class PlayState extends FlxState
 		if (Std.isOfType(entity, Goal))
 		{
 			(cast entity).reach(player);
+		}
+
+		if (Std.isOfType(entity, Hazard))
+		{
+			(cast entity).touch;
+			player.killPlayer();
 		}
 	}
 
