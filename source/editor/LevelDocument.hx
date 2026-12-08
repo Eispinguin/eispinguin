@@ -53,6 +53,7 @@ class LevelDocument
     public var height:Int;
 
     public var levelName:String = "";
+    public var levelAuthor = "";
 
     public var playerX:Float = 64;
     public var playerY:Float = 64;
@@ -76,7 +77,21 @@ class LevelDocument
         var root = Json.parse(content);
         var document = new LevelDocument(Std.int(root.width), Std.int(root.height));
         var name = Reflect.field(root, "levelName");
+        var author = Reflect.field(root, "levelAuthor");
         var player = Reflect.field(root, "player");
+
+
+        document.levelAuthor = author;
+
+        if (document.levelAuthor != null)
+        {
+            Global.levelAuthor = document.levelAuthor; 
+        }
+        else 
+        {
+            document.levelAuthor = "Unknown";
+            Global.levelAuthor = document.levelAuthor;
+        }
 
         if (name != null)
         {
@@ -151,11 +166,19 @@ class LevelDocument
             objectData.push({id: object.id, x: object.x, y: object.y});
         }
 
-        return Json.stringify({width: width, height: height, levelName: levelName, player: {x: playerX, y: playerY}, music: music, pieces: pieceData, objects: objectData, gradientTop: gradientTop, gradientBottom: gradientBottom}, null, "  ");
+        return Json.stringify({width: width, height: height, levelName: levelName, levelAuthor: levelAuthor, player: {x: playerX, y: playerY}, music: music, pieces: pieceData, objects: objectData, gradientTop: gradientTop, gradientBottom: gradientBottom}, null, "  ");
     }
 
     public function getName() {
         return levelName;
+    }
+
+    public function getAuthor() {
+        return levelAuthor;
+    }
+
+    public function setAuthor(author: String) {
+        levelAuthor = author;
     }
 
 }

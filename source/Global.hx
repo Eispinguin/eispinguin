@@ -24,7 +24,7 @@ import states.PlayState;
 class Global
 {
     public static var PS:PlayState;
-
+    public static var levelAuthor:String = "";
     public static var levelName:String = "";
     public static var levels:Array<String>;
     public static var currentLevel:Int = 0;

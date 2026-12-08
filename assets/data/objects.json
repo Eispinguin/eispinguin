@@ -4,6 +4,11 @@
             "id": "goal",
             "name": "Goal (Snow)",
             "image": "assets/images/objects/goal/portal-snow.png"
+        },
+        {
+            "id": "hazard",
+            "name": "Hazard",
+            "image": "assets/images/groundpieces/metal/smallblock.png"
         }
     ]
 }
