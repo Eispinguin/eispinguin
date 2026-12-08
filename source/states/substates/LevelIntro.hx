@@ -42,7 +42,7 @@ class LevelIntro extends FlxSubState
             FlxG.sound.music.stop();
         }
 
-        titleText = new FlxText(0, 5, 0, Global.levelName, 14);
+        titleText = new FlxText(0, 5, 0, Global.levelName + " By " + Global.levelAuthor, 14);
         titleText.setFormat(null, 14, FlxColor.BLACK, CENTER, OUTLINE, FlxColor.WHITE);
         titleText.scrollFactor.set();
         titleText.screenCenter(X);
