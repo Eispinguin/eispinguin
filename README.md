@@ -31,3 +31,5 @@ If you work on something and make a pull request, feel free to update this secti
 v0.0.1 has been completed! It finally contains the credits menu.
 
 As always, we appreciate any help with the game.
+
+v0.0.2 is now being worked on.
