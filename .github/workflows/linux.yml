@@ -34,8 +34,11 @@ jobs:
           haxelib install flixel
       - name: Compile
         run: haxelib run lime build linux
+      - name: Archive Artifact
+        run: tar -czvf eispinguin.tar.gz export/linux/bin
       - name: Publish Artifact
-        uses: actions/upload-artifact@v5.0.0
+        uses: actions/upload-artifact@v7.0.2
         with:
-          name: linuxBuild
-          path: export/linux/bin
+          name: eispinguin.tar.gz
+          path: eispinguin.tar.gz
+          archive: false
