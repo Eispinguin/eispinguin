@@ -34,8 +34,8 @@ class Enemy extends EPSprite
     var standingHeight:Int = 18;
 
     // Direction
-    public var moveDirection:Int = 1;
-    public var faceDirection:Int = 1;
+    public var moveDirection:Int = -1;
+    public var faceDirection:Int = -1;
 
 
     public function new(x:Float, y:Float, physics:TerrainPhysics)
