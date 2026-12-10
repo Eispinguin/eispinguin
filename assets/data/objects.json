@@ -9,6 +9,11 @@
             "id": "hazard",
             "name": "Hazard",
             "image": "assets/images/groundpieces/metal/smallblock.png"
+        },
+        {
+            "id": "enemy",
+            "name": "Enemy",
+            "image": "assets/images/engine/editor/player.png"
         }
     ]
 }

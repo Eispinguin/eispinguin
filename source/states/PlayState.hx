@@ -19,6 +19,7 @@ package states;
 
 import states.substates.LevelIntro;
 import characters.Player;
+import characters.Enemy;
 import collision.GroundPiece;
 import collision.TerrainManager;
 import collision.TerrainPhysics;
@@ -119,6 +120,9 @@ class PlayState extends FlxState
 				case "hazard":
 				    entities.add(new Hazard(placement.x, placement.y));
 
+				case "enemy":
+				    entities.add(new Enemy(placement.x, placement.y, terrainPhysics));
+
 				default:
 					trace("Object unimplemented: " + placement.id);
 			}
@@ -170,6 +174,11 @@ class PlayState extends FlxState
 		if (Std.isOfType(entity, Hazard))
 		{
 			(cast entity).touch;
+			player.killPlayer();
+		}
+
+	    if (Std.isOfType(entity, Enemy))
+		{
 			player.killPlayer();
 		}
 	}
