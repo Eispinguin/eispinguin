@@ -214,6 +214,7 @@ class LevelEditorState extends FlxState
         updatePlayerMarker();
         refreshSelection();
         updateUnifiedPalette();
+        updateWeatherLabel();
         updateHUD();
 
         updateCameraBounds();
@@ -1286,7 +1287,21 @@ class LevelEditorState extends FlxState
 
             var weather = loadedDocument.getWeather();
             levelWeather = weather;
-            weatherLabel.text = levelWeather;
+
+            if (levelWeather == "Snow")
+            {
+            selectedWeatherIndex = 1;
+            }
+            else if (levelWeather == "Rain")
+            {
+            selectedWeatherIndex = 2;
+            }
+            else
+            {
+            selectedWeatherIndex = 0;
+            }
+            
+            updateWeatherLabel();
 
             if (loadedDocument.width < 1 || loadedDocument.height < 1)
             {
@@ -1818,26 +1833,21 @@ class LevelEditorState extends FlxState
     function updateWeatherLabel()
     {
 
-    if (levelWeather != null)
-    {
-     weatherLabel.text = levelWeather;
-    }
-
     if (selectedWeatherIndex == 0)
     {
         levelWeather = "None";
+        weatherLabel.text = "None";
     }
-    else if (selectedWeatherIndex == 1)
+    if (selectedWeatherIndex == 1)
     {
         levelWeather = "Snow";
+        weatherLabel.text = "Snow";
     }
-    else if (selectedWeatherIndex == 2)
+    if (selectedWeatherIndex == 2)
     {
         levelWeather = "Rain";
-    }
-
-
-
+        weatherLabel.text = "Rain";
+    } 
     }
 
     function handleGUIInput():Bool
