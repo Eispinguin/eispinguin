@@ -145,11 +145,11 @@ class PlayState extends FlxState
 		 } 
          if (particleTexture != null)
 		 {
-		 particleEmitter = new FlxTypedEmitter(0, -10, 50);
+		 particleEmitter = new FlxTypedEmitter(0, -10, 200);
          particleEmitter.width = FlxG.width * 2.0;
          particleEmitter.launchMode = SQUARE;
          particleEmitter.velocity.set(minParticleVelocityX, minParticleVelocityY, maxParticleVelocityX, maxParticleVelocityY);
-         particleEmitter.lifespan.set(3.0, 5.0);
+         particleEmitter.lifespan.set(10.0, 20.0);
          add(particleEmitter);
 
          particleEmitter.loadParticles(particleTexture, particleQuantity, 16, false, false);
