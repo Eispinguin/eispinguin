@@ -127,11 +127,11 @@ class PlayState extends FlxState
 		 {
 			particleTexture = fromAssetKey("assets/images/particles/rain.png",false, true);
 			particleFrequency = 0.01;
-			maxParticleVelocityX = 0;
-			minParticleVelocityX = 0;		
+			maxParticleVelocityX = 100;
+			minParticleVelocityX = 50;		
 			minParticleVelocityY = 150;
 			maxParticleVelocityY = 300;
-			particleQuantity = 200;
+			particleQuantity = 300;
 		 }
 		 else if (Global.levelWeather == "Snow")
 		 {
@@ -141,15 +141,15 @@ class PlayState extends FlxState
 			minParticleVelocityX = 20;		
 			minParticleVelocityY = 50;
 			maxParticleVelocityY = 150;
-			particleQuantity = 50;
+			particleQuantity = 100;
 		 } 
          if (particleTexture != null)
 		 {
-		 particleEmitter = new FlxTypedEmitter(0, -10, 200);
+		 particleEmitter = new FlxTypedEmitter(0, -10, 400);
          particleEmitter.width = FlxG.width * 2.0;
          particleEmitter.launchMode = SQUARE;
          particleEmitter.velocity.set(minParticleVelocityX, minParticleVelocityY, maxParticleVelocityX, maxParticleVelocityY);
-         particleEmitter.lifespan.set(10.0, 20.0);
+         particleEmitter.lifespan.set(30.0, 40.0);
          add(particleEmitter);
 
          particleEmitter.loadParticles(particleTexture, particleQuantity, 16, false, false);
