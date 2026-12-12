@@ -72,6 +72,7 @@ class LevelEditorState extends FlxState
     var selectedPieceIndex:Int = 0;
     var selectedPlacementIndex:Int = -1;
     var selectedMusicIndex:Int = 0;
+    var selectedWeatherIndex:Int = 0;
 
     var draggingPiece:Bool = false;
     var draggingPlayer:Bool = false;
@@ -126,9 +127,11 @@ class LevelEditorState extends FlxState
     var objectTabBackground:FlxSprite;
 
     var musicLabel:FlxText;
+    var weatherLabel:FlxText;
 
     var levelName:String = "";
     var levelAuthor:String = "";
+    var levelWeather:String = "";
 
     var gradientTopInput:FlxInputText;
     var gradientBottomInput:FlxInputText;
@@ -211,6 +214,7 @@ class LevelEditorState extends FlxState
         updatePlayerMarker();
         refreshSelection();
         updateUnifiedPalette();
+        updateWeatherLabel();
         updateHUD();
 
         updateCameraBounds();
@@ -357,6 +361,16 @@ class LevelEditorState extends FlxState
         if (FlxG.keys.justPressed.PAGEDOWN)
         {
             cycleMusic(1);
+        }
+
+        if (FlxG.keys.justPressed.NUMPADEIGHT)
+        {
+            cycleWeather(-1, 2);
+        }
+
+        if (FlxG.keys.justPressed.NUMPADFIVE)
+        {
+            cycleWeather(1, 2);
         }
 
         if (FlxG.keys.justPressed.O)
@@ -1016,7 +1030,20 @@ class LevelEditorState extends FlxState
         }
     }
 
-    function cycleMusic(direction:Int)
+    function cycleWeather(direction:Int, particleTypes:Int)
+    {
+        selectedWeatherIndex += direction;
+        if (selectedWeatherIndex > particleTypes)
+        {
+            selectedWeatherIndex = 0;
+        }
+        if (selectedWeatherIndex < 0)
+        {
+            selectedWeatherIndex = particleTypes;
+        }
+    }
+
+        function cycleMusic(direction:Int)
     {
         var count = musicLibrary.tracks.length;
 
@@ -1258,6 +1285,24 @@ class LevelEditorState extends FlxState
             var author = loadedDocument.getAuthor();
             levelAuthor = author;
 
+            var weather = loadedDocument.getWeather();
+            levelWeather = weather;
+
+            if (levelWeather == "Snow")
+            {
+            selectedWeatherIndex = 1;
+            }
+            else if (levelWeather == "Rain")
+            {
+            selectedWeatherIndex = 2;
+            }
+            else
+            {
+            selectedWeatherIndex = 0;
+            }
+            
+            updateWeatherLabel();
+
             if (loadedDocument.width < 1 || loadedDocument.height < 1)
             {
                 throw "Invalid level dimensions!";
@@ -1364,6 +1409,7 @@ class LevelEditorState extends FlxState
         {
             document.setName(levelName);
             document.setAuthor(levelAuthor);
+            document.setWeather(levelWeather);
 
             var json = document.toJson();
 
@@ -1471,12 +1517,22 @@ class LevelEditorState extends FlxState
         addActionButton("<", sidebarX + 8, FlxG.height - 143, 30, 25, "musicPrevious");
         addActionButton(">", sidebarX + 178, FlxG.height - 143, 30, 25, "musicNext");
 
+        addActionButton("<", sidebarX + 8, FlxG.height - 215, 30, 25, "weatherPrevious");
+        addActionButton(">", sidebarX + 178, FlxG.height - 215, 30, 25, "weatherNext");
+
         musicLabel = new FlxText(sidebarX + 42, FlxG.height - 140, 132, "", 14);
         musicLabel.font = "assets/fonts/Arimo-Regular.ttf";
         musicLabel.alignment = "center";
         musicLabel.antialiasing = true;
         musicLabel.setBorderStyle(OUTLINE, 0xFF000000, 1);
         addFixedSprite(musicLabel);
+
+        weatherLabel = new FlxText(sidebarX + 42, FlxG.height - 215, 132, "", 14);
+        weatherLabel.font = "assets/fonts/Arimo-Regular.ttf";
+        weatherLabel.alignment = "center";
+        weatherLabel.antialiasing = true;
+        weatherLabel.setBorderStyle(OUTLINE, 0xFF000000, 1);
+        addFixedSprite(weatherLabel);
 
         createGradientInputs();
 
@@ -1499,6 +1555,7 @@ class LevelEditorState extends FlxState
 
         updatePaletteTabs();
         updateMusicLabel();
+        updateWeatherLabel();
         updateToolButtons();
     }
 
@@ -1751,6 +1808,14 @@ class LevelEditorState extends FlxState
             case "musicNext":
                 cycleMusic(1);
                 updateMusicLabel();
+
+            case "weatherPrevious":
+                cycleWeather(-1, 2);
+                updateWeatherLabel();
+
+            case "weatherNext":
+                cycleWeather(1, 2);
+                updateWeatherLabel();
         }
     }
 
@@ -1763,6 +1828,26 @@ class LevelEditorState extends FlxState
         }
 
         musicLabel.text = musicLibrary.tracks[selectedMusicIndex].name;
+    }
+
+    function updateWeatherLabel()
+    {
+
+    if (selectedWeatherIndex == 0)
+    {
+        levelWeather = "None";
+        weatherLabel.text = "None";
+    }
+    if (selectedWeatherIndex == 1)
+    {
+        levelWeather = "Snow";
+        weatherLabel.text = "Snow";
+    }
+    if (selectedWeatherIndex == 2)
+    {
+        levelWeather = "Rain";
+        weatherLabel.text = "Rain";
+    } 
     }
 
     function handleGUIInput():Bool
