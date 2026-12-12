@@ -63,6 +63,8 @@ class LevelDocument
 
     public var music:String = "";
 
+    public var backgroundImage:String = "";
+
     public var gradientTop:String = "0x8080FF";
     public var gradientBottom:String = "0xFFFFFF";
 
@@ -128,6 +130,13 @@ class LevelDocument
             document.music = Std.string(music);
         }
 
+        var backgroundImage:Dynamic = Reflect.field(root, "background");
+
+        if (backgroundImage != null)
+        {
+            document.backgroundImage = Std.string(backgroundImage);
+        }
+
         var gradientTop:Dynamic = Reflect.field(root, "gradientTop");
         var gradientBottom:Dynamic = Reflect.field(root, "gradientBottom");
 
@@ -183,7 +192,7 @@ class LevelDocument
             objectData.push({id: object.id, x: object.x, y: object.y});
         }
 
-        return Json.stringify({width: width, height: height, levelName: levelName, levelAuthor: levelAuthor, levelWeather: levelWeather, player: {x: playerX, y: playerY}, music: music, pieces: pieceData, objects: objectData, gradientTop: gradientTop, gradientBottom: gradientBottom}, null, "  ");
+        return Json.stringify({width: width, height: height, levelName: levelName, levelAuthor: levelAuthor, levelWeather: levelWeather, player: {x: playerX, y: playerY}, music: music, background: backgroundImage, pieces: pieceData, objects: objectData, gradientTop: gradientTop, gradientBottom: gradientBottom}, null, "  ");
     }
 
     public function getName() {
@@ -204,6 +213,14 @@ class LevelDocument
 
     public function setWeather(weather: String) {
         levelWeather =  weather;
+    }
+
+    public function getBackground() {
+        return backgroundImage;
+    }
+
+    public function setBackground(background: String) {
+        backgroundImage = background;
     }
 
 }

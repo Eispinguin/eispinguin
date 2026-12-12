@@ -33,6 +33,8 @@ class Global
 
     public static var currentSong:String = "";
 
+    public static var currentBackground:String = "";
+
     public static function loadLevels()
     {
         levels = Assets.getText("assets/data/levels.txt").split("\n").map(StringTools.trim).filter(function(l) return l != "");
