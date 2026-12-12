@@ -34,6 +34,8 @@ import openfl.display.BitmapData;
 import openfl.geom.Rectangle;
 import states.PlayState;
 import util.GroundPieceDefinition;
+import sys.io.File;
+import sys.FileSystem;
 
 class LevelEditorState extends FlxState
 {
@@ -132,6 +134,8 @@ class LevelEditorState extends FlxState
     var levelName:String = "";
     var levelAuthor:String = "";
     var levelWeather:String = "";
+
+    var backgroundImage:String = "";
 
     var gradientTopInput:FlxInputText;
     var gradientBottomInput:FlxInputText;
@@ -870,6 +874,50 @@ class LevelEditorState extends FlxState
         playerMarker.y = document.playerY;
     }
 
+    function changeBackgroundImage()
+    {
+        #if sys
+        fileDialog = new FileDialog();
+
+        fileDialog.onSelect.add(function(path:String)
+        {
+            fileDialog = null;
+
+            var fileName = haxe.io.Path.withoutDirectory(path);
+            var targetDirectory = "assets/images/background";
+            var targetPath = haxe.io.Path.join([targetDirectory, fileName]);
+
+            if (!FileSystem.exists(targetDirectory))
+            {
+                FileSystem.createDirectory(targetDirectory);
+            }
+
+            if (!FileSystem.exists(targetPath))
+            {
+                File.copy(path, targetPath);
+            }
+
+            backgroundImage = targetPath;
+            document.backgroundImage = backgroundImage;
+        });
+
+        fileDialog.onCancel.add(function()
+        {
+            fileDialog = null;
+        });
+
+        var opened = fileDialog.browse(FileDialogType.OPEN, "png, jpg", savePath, "Select Background Image");
+
+        if (!opened)
+        {
+            fileDialog = null;
+            trace("File browser is not supported on this platform!");
+        }
+        #else
+        trace("Opening files from a path requires a desktop build! How did you even get here?");
+        #end
+    }
+
     function deleteSelected()
     {
         if (selectedObjectPlacementIndex >= 0 && selectedObjectPlacementIndex < document.objects.length)
@@ -1288,6 +1336,9 @@ class LevelEditorState extends FlxState
             var weather = loadedDocument.getWeather();
             levelWeather = weather;
 
+            var background = loadedDocument.backgroundImage;
+            backgroundImage = background;
+
             if (levelWeather == "Snow")
             {
             selectedWeatherIndex = 1;
@@ -1410,6 +1461,7 @@ class LevelEditorState extends FlxState
             document.setName(levelName);
             document.setAuthor(levelAuthor);
             document.setWeather(levelWeather);
+            document.backgroundImage = backgroundImage;
 
             var json = document.toJson();
 
@@ -1552,6 +1604,8 @@ class LevelEditorState extends FlxState
         addActionButton("Front", x, buttonY, 54, 40, "layerFront");
         x += 59;
         addActionButton("Delete", x, buttonY, 60, 40, "delete");
+
+        addActionButton("Select Background", 5, buttonY -46, 104, 40, "selectBackground");
 
         updatePaletteTabs();
         updateMusicLabel();
@@ -1783,6 +1837,9 @@ class LevelEditorState extends FlxState
             case "delete":
                 deleteSelected();
 
+            case "selectBackground":
+                changeBackgroundImage();
+
             case "layerBack":
                 moveSelectedGroundpieceLayer(-1);
 
@@ -1848,6 +1905,7 @@ class LevelEditorState extends FlxState
         levelWeather = "Rain";
         weatherLabel.text = "Rain";
     } 
+    document.setWeather(levelWeather);
     }
 
     function handleGUIInput():Bool

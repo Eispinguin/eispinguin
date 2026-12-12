@@ -17,6 +17,8 @@
 
 package states;
 
+import flixel.system.FlxAssets.FlxGraphicAsset;
+import lime.math.Vector2;
 import flixel.graphics.FlxGraphic;
 import flixel.effects.particles.FlxParticle;
 import states.substates.LevelIntro;
@@ -41,6 +43,7 @@ import openfl.Assets;
 import util.GroundPieceDefinition;
 import flixel.effects.particles.FlxEmitter.FlxTypedEmitter;
 import flixel.graphics.FlxGraphic.fromAssetKey;
+import flixel.addons.display.FlxBackdrop;
 
 class PlayState extends FlxState
 {
@@ -65,6 +68,7 @@ class PlayState extends FlxState
 	public var maxParticleVelocityX:Float;
 	public var maxParticleVelocityY:Float;
 	public var particleQuantity:Int;
+	public var backgroundImage:FlxGraphicAsset;
 
 	var levelPath:String;
 
@@ -113,6 +117,16 @@ class PlayState extends FlxState
 		}
 
 		addLevelGradient(document);
+
+        if (document.backgroundImage != null && document.backgroundImage != "")
+		{
+			backgroundImage = fromAssetKey(document.backgroundImage, false, true);	
+			var backdrop = new FlxBackdrop(backgroundImage, XY, 0, 0);
+		    backdrop.scrollFactor.set(0.5, 0.5);
+		    add(backdrop);
+		}
+
+
 
 		terrain.addPieces(pieces);
 		add(terrain.sprite);
