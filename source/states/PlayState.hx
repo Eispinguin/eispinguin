@@ -182,8 +182,11 @@ class PlayState extends FlxState
 				case "goal":
 					entities.add(new Goal(placement.x + 33, placement.y + 33));
 
-				case "hazard":
-				    entities.add(new Hazard(placement.x, placement.y));
+				case "big_hazard":
+				    entities.add(new Hazard(placement.x, placement.y, 64, 64, "assets/images/objects/hazard/bighazard.png"));
+
+				case "small_hazard":
+				    entities.add(new Hazard(placement.x, placement.y, 32, 32, "assets/images/objects/hazard/smallhazard.png"));
 
 				default:
 					trace("Object unimplemented: " + placement.id);

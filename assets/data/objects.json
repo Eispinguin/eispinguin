@@ -6,9 +6,14 @@
             "image": "assets/images/objects/goal/portal-snow.png"
         },
         {
-            "id": "hazard",
-            "name": "Hazard",
-            "image": "assets/images/groundpieces/metal/smallblock.png"
+            "id": "big_hazard",
+            "name": "Big Hazard",
+            "image": "assets/images/objects/hazard/bighazard.png"
+        },
+        {
+            "id": "small_hazard",
+            "name": "Small Hazard",
+            "image": "assets/images/objects/hazard/smallhazard.png"
         }
     ]
 }
