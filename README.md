@@ -26,6 +26,7 @@ therefore disabled.
 If you work on something and make a pull request, feel free to update this section!
 - Vaesea (Art, Music, Levels)
 - AnatolyStev (Code, Test Level)
+- Berkay Aziz Şen (Code, Small Features)
 
 ## Development Status
 v0.0.1 has been completed! It finally contains the credits menu.
