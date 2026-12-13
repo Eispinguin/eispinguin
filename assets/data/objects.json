@@ -8,7 +8,7 @@
         {
             "id": "hazard",
             "name": "Hazard",
-            "image": "assets/images/groundpieces/metal/smallblock.png"
+            "image": "assets/images/objects/spike/spike-small.png"
         }
     ]
 }
