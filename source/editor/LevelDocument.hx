@@ -130,7 +130,7 @@ class LevelDocument
             document.music = Std.string(music);
         }
 
-        var backgroundImage:Dynamic = Reflect.field(root, "background");
+        var backgroundImage:String = Reflect.field(root, "background");
 
         if (backgroundImage != null)
         {

@@ -36,6 +36,8 @@ import states.PlayState;
 import util.GroundPieceDefinition;
 import sys.io.File;
 import sys.FileSystem;
+import flixel.addons.display.FlxBackdrop;
+import flixel.graphics.FlxGraphic.fromAssetKey;
 
 class LevelEditorState extends FlxState
 {
@@ -59,6 +61,7 @@ class LevelEditorState extends FlxState
 
     var groundpieceLibrary:GroundPieceLibrary;
     var musicLibrary:MusicLibrary;
+    var backgroundLibrary:BackgroundLibrary;
 
     var history:EditorHistory;
 
@@ -75,6 +78,7 @@ class LevelEditorState extends FlxState
     var selectedPlacementIndex:Int = -1;
     var selectedMusicIndex:Int = 0;
     var selectedWeatherIndex:Int = 0;
+    var selectedBackgroundIndex:Int = 0;
 
     var draggingPiece:Bool = false;
     var draggingPlayer:Bool = false;
@@ -130,6 +134,7 @@ class LevelEditorState extends FlxState
 
     var musicLabel:FlxText;
     var weatherLabel:FlxText;
+    var backgroundLabel:FlxText;
 
     var levelName:String = "";
     var levelAuthor:String = "";
@@ -141,6 +146,8 @@ class LevelEditorState extends FlxState
     var gradientBottomInput:FlxInputText;
     var levelNameInput:FlxInputText;
     var levelAuthorInput:FlxInputText;
+
+    var editorBackdrop:FlxBackdrop;
 
     public function new(levelAssetPath:String, savePath:String, ?initialJson:String, ?existingHistory:EditorHistory, ?currentFilePath:String)
     {
@@ -166,6 +173,7 @@ class LevelEditorState extends FlxState
         groundpieceLibrary = GroundPieceLibrary.load("assets/data/groundpieces.json");
         musicLibrary = MusicLibrary.load("assets/data/music.json");
         objectLibrary = LevelObjectLibrary.load("assets/data/objects.json");
+        backgroundLibrary = BackgroundLibrary.load("assets/data/backgrounds.json");
 
         var json = initialJson != null ? initialJson : Assets.getText(levelAssetPath);
 
@@ -178,6 +186,15 @@ class LevelEditorState extends FlxState
         }
 
         selectedMusicIndex = musicLibrary.findOrAdd(document.music);
+        selectedBackgroundIndex = backgroundLibrary.findOrAdd(document.backgroundImage);
+
+        if (document.backgroundImage != null && document.backgroundImage != "")
+		{
+			backgroundImage = document.getBackground();
+			editorBackdrop = new FlxBackdrop(backgroundImage, XY, 0, 0);
+		    editorBackdrop.scrollFactor.set(0.5, 0.5);
+		    add(editorBackdrop);
+		}
 
         terrain = new TerrainManager(document.width, document.height);
 
@@ -874,50 +891,6 @@ class LevelEditorState extends FlxState
         playerMarker.y = document.playerY;
     }
 
-    function changeBackgroundImage()
-    {
-        #if sys
-        fileDialog = new FileDialog();
-
-        fileDialog.onSelect.add(function(path:String)
-        {
-            fileDialog = null;
-
-            var fileName = haxe.io.Path.withoutDirectory(path);
-            var targetDirectory = "assets/images/background";
-            var targetPath = haxe.io.Path.join([targetDirectory, fileName]);
-
-            if (!FileSystem.exists(targetDirectory))
-            {
-                FileSystem.createDirectory(targetDirectory);
-            }
-
-            if (!FileSystem.exists(targetPath))
-            {
-                File.copy(path, targetPath);
-            }
-
-            backgroundImage = targetPath;
-            document.backgroundImage = backgroundImage;
-        });
-
-        fileDialog.onCancel.add(function()
-        {
-            fileDialog = null;
-        });
-
-        var opened = fileDialog.browse(FileDialogType.OPEN, "png, jpg", savePath, "Select Background Image");
-
-        if (!opened)
-        {
-            fileDialog = null;
-            trace("File browser is not supported on this platform!");
-        }
-        #else
-        trace("Opening files from a path requires a desktop build! How did you even get here?");
-        #end
-    }
-
     function deleteSelected()
     {
         if (selectedObjectPlacementIndex >= 0 && selectedObjectPlacementIndex < document.objects.length)
@@ -1119,6 +1092,34 @@ class LevelEditorState extends FlxState
         commitEdit(false);
     }
 
+    function cycleBackground(direction:Int)
+    {
+        var count = backgroundLibrary.backgroundImages.length;
+
+        if (count == 0)
+        {
+            return;
+        }
+
+        selectedBackgroundIndex += direction;
+
+        if (selectedBackgroundIndex < 0)
+        {
+            selectedBackgroundIndex = count - 1;
+        }
+
+        if (selectedBackgroundIndex >= count)
+        {
+            selectedBackgroundIndex = 0;
+        }
+
+        document.backgroundImage = backgroundLibrary.backgroundImages[selectedBackgroundIndex].asset;
+
+        previewBackground();
+
+        commitEdit(false);
+    }
+
     function previewMusic()
     {
         if (document.music == null || document.music == "")
@@ -1132,6 +1133,32 @@ class LevelEditorState extends FlxState
         }
 
         FlxG.sound.playMusic(document.music, 1, true);
+    }
+
+    function previewBackground()
+    {
+        if (document.backgroundImage == null || document.backgroundImage == "")
+        {
+            if (editorBackdrop != null)
+            {
+                remove(editorBackdrop, true);
+                editorBackdrop = null;
+            }
+
+            return;
+        }
+
+        if (editorBackdrop != null)
+        {
+            editorBackdrop.loadGraphic(document.backgroundImage);
+        }
+        else
+        {
+            editorBackdrop = new FlxBackdrop(document.backgroundImage, XY, 0, 0);
+            editorBackdrop.scrollFactor.set(0.5, 0.5);
+            insert(1, editorBackdrop);
+            add(editorBackdrop);
+        }
     }
 
     function rebuildTerrain()
@@ -1336,8 +1363,24 @@ class LevelEditorState extends FlxState
             var weather = loadedDocument.getWeather();
             levelWeather = weather;
 
-            var background = loadedDocument.backgroundImage;
+            var background = loadedDocument.getBackground();
             backgroundImage = background;
+
+            if (backgroundImage != null && backgroundImage != "")
+            {
+                if (editorBackdrop != null)
+                {
+                    editorBackdrop.loadGraphic(backgroundImage);
+                }
+                if (editorBackdrop == null)
+                {
+                    backgroundImage = loadedDocument.getBackground();
+			        editorBackdrop = new FlxBackdrop(backgroundImage, XY, 0, 0);
+		            editorBackdrop.scrollFactor.set(0.5, 0.5);
+                    insert(1, editorBackdrop);
+		            add(editorBackdrop);
+                }
+            }
 
             if (levelWeather == "Snow")
             {
@@ -1461,7 +1504,7 @@ class LevelEditorState extends FlxState
             document.setName(levelName);
             document.setAuthor(levelAuthor);
             document.setWeather(levelWeather);
-            document.backgroundImage = backgroundImage;
+            document.setBackground(backgroundImage);
 
             var json = document.toJson();
 
@@ -1560,6 +1603,9 @@ class LevelEditorState extends FlxState
         addActionButton("H-", 228, 4, 34, 30, "heightMinus");
         addActionButton("H+", 265, 4, 34, 30, "heightPlus");
 
+        addActionButton("<", 154, 40, 24, 24, "backgroundPrevious");
+        addActionButton(">", 285, 40, 24, 24, "backgroundNext");
+
         groundTabBackground = addActionButton("Ground Pieces", sidebarX + 7, 7, 100, 30, "tabGround");
         objectTabBackground = addActionButton("Objects", sidebarX + 110, 7, 99, 30, "tabObjects");
 
@@ -1578,6 +1624,13 @@ class LevelEditorState extends FlxState
         musicLabel.antialiasing = true;
         musicLabel.setBorderStyle(OUTLINE, 0xFF000000, 1);
         addFixedSprite(musicLabel);
+
+        backgroundLabel = new FlxText(170, 40, 132, "", 14);
+        backgroundLabel.font = "assets/fonts/Arimo-Regular.ttf";
+        backgroundLabel.alignment = "center";
+        backgroundLabel.antialiasing = true;
+        backgroundLabel.setBorderStyle(OUTLINE, 0xFF000000, 1);
+        addFixedSprite(backgroundLabel);
 
         weatherLabel = new FlxText(sidebarX + 42, FlxG.height - 215, 132, "", 14);
         weatherLabel.font = "assets/fonts/Arimo-Regular.ttf";
@@ -1605,10 +1658,9 @@ class LevelEditorState extends FlxState
         x += 59;
         addActionButton("Delete", x, buttonY, 60, 40, "delete");
 
-        addActionButton("Select Background", 5, buttonY -46, 104, 40, "selectBackground");
-
         updatePaletteTabs();
         updateMusicLabel();
+        updateBackgroundLabel();
         updateWeatherLabel();
         updateToolButtons();
     }
@@ -1837,9 +1889,6 @@ class LevelEditorState extends FlxState
             case "delete":
                 deleteSelected();
 
-            case "selectBackground":
-                changeBackgroundImage();
-
             case "layerBack":
                 moveSelectedGroundpieceLayer(-1);
 
@@ -1873,6 +1922,14 @@ class LevelEditorState extends FlxState
             case "weatherNext":
                 cycleWeather(1, 2);
                 updateWeatherLabel();
+
+            case "backgroundPrevious":
+                cycleBackground(-1);
+                updateBackgroundLabel();
+
+            case "backgroundNext":
+                cycleBackground(1);
+                updateBackgroundLabel();
         }
     }
 
@@ -1885,6 +1942,17 @@ class LevelEditorState extends FlxState
         }
 
         musicLabel.text = musicLibrary.tracks[selectedMusicIndex].name;
+    }
+
+    function updateBackgroundLabel()
+    {
+        if (backgroundLibrary.backgroundImages.length == 0)
+        {
+            backgroundLabel.text = "No Background";
+            return;
+        }
+
+        backgroundLabel.text = backgroundLibrary.backgroundImages[selectedBackgroundIndex].name;
     }
 
     function updateWeatherLabel()
@@ -1906,6 +1974,7 @@ class LevelEditorState extends FlxState
         weatherLabel.text = "Rain";
     } 
     document.setWeather(levelWeather);
+    
     }
 
     function handleGUIInput():Bool
