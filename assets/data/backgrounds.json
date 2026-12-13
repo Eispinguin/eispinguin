@@ -1,0 +1,20 @@
+{
+    "backgrounds": [
+        {
+            "name": "No Background",
+            "asset": ""
+        },
+        {
+            "name": "Antarctic",
+            "asset": "assets/images/background/antarctic.png"
+        },
+        {
+            "name": "Mountains",
+            "asset": "assets/images/background/mountains.png"
+        },
+        {
+            "name": "Walking Eispi",
+            "asset": "assets/images/background/eispi_walk.png"
+        }
+    ]
+}

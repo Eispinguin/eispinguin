@@ -31,6 +31,7 @@ jobs:
           haxelib install hxcpp
           haxelib install lime
           haxelib install flixel
+          haxelib install flixel-addons
         shell: cmd
       - name: Create Version Tag
         run: echo "${{github.run_id}}" > VERSION
