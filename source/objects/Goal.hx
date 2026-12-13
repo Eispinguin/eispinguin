@@ -1,6 +1,7 @@
 //  Eispinguin
 //  Copyright (C) 2026 Vaesea <sophieballvaesea@proton.me>
 //                2026 AnatolyStev
+//   2026 Berkay Aziz Şen
 //
 //  This program is free software; you can redistribute it and/or
 //  modify it under the terms of the GNU General Public License
