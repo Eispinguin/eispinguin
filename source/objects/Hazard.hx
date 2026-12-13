@@ -25,13 +25,13 @@ import flixel.FlxSprite;
 
 class Hazard extends FlxSprite
 {
-    public function new(x:Float, y:Float)
+    public function new(x:Float, y:Float, width:Float, height:Float, texture:String)
     {
         super(x, y);
 
-        loadGraphic("assets/images/objects/spike/spike-small.png");
+        loadGraphic(texture);
 
-        setSize(30, 30);
+        setSize(width, height);
         offset.set(0, 0);
     }
 
