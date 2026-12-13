@@ -235,7 +235,6 @@ class LevelEditorState extends FlxState
         updatePlayerMarker();
         refreshSelection();
         updateUnifiedPalette();
-        updateWeatherLabel();
         updateHUD();
 
         updateCameraBounds();
@@ -1657,6 +1656,23 @@ class LevelEditorState extends FlxState
         addActionButton("Front", x, buttonY, 54, 40, "layerFront");
         x += 59;
         addActionButton("Delete", x, buttonY, 60, 40, "delete");
+
+        if (document.levelWeather == "None")
+        {
+            selectedWeatherIndex = 0;
+        }
+        else if (document.levelWeather == "Snow")
+        {
+            selectedWeatherIndex = 1;
+        }
+        else if (document.levelWeather == "Rain")
+        {
+            selectedWeatherIndex = 2;
+        }
+        else
+        {
+            selectedWeatherIndex = 0;
+        } 
 
         updatePaletteTabs();
         updateMusicLabel();
