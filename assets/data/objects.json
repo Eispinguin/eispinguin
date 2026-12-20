@@ -14,11 +14,6 @@
             "id": "small_hazard",
             "name": "Small Hazard",
             "image": "assets/images/objects/hazard/smallhazard.png"
-        },
-        {
-            "id": "enemy",
-            "name": "Enemy",
-            "image": "assets/images/engine/editor/player.png"
         }
     ]
 }
