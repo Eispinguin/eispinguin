@@ -119,7 +119,6 @@ class MainMenuState extends FlxState
             item.font = "assets/fonts/Arimo-Regular.ttf";
             item.setBorderStyle(OUTLINE, 0xFF000000, 1);
 
-            var currentY:Float = menuBox.y + paddingY;
             currentY += Math.ceil(item.height) + itemSpacing;
         });
 
