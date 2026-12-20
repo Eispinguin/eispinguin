@@ -110,6 +110,8 @@ class MainMenuState extends FlxState
         menuBox.screenCenter(X);
         menuBox.y = (FlxG.height * 0.5) + (menuBox.height * 0.5);
 
+        var currentY:Float = menuBox.y + paddingY;
+
         menuItems.forEach(function(item:FlxText)
         {
             item.x = Math.round((menuBox.x + menuBox.width * 0.5) - item.width * 0.5);
