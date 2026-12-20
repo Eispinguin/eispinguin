@@ -18,7 +18,7 @@ class CreditsState extends FlxState
         super.create();
 
         var bg = new FlxSprite();
-        bg.loadGraphic("assets/images/background/eispi_walk", false);
+        bg.loadGraphic("assets/images/background/eispi_walk.png", false);
         add(bg);
         
         creditsText = new FlxText(-12, 240, 256, "
