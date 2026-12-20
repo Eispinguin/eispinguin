@@ -243,7 +243,7 @@ class PlayState extends FlxState
 
 		if (Std.isOfType(entity, Hazard))
 		{
-			(cast entity).touch;
+			(cast entity).touch();
 			player.killPlayer();
 		}
 	}
