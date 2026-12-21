@@ -43,10 +43,5 @@ class Hazard extends FlxSprite
         }
 
         solid = false;
-
-        if (Global.PS.editorPlaytest)
-        {
-            FlxG.switchState(() -> new LevelEditorState(Global.PS.editorLevelPath, Global.PS.editorSavePath, Global.PS.editorPlaytestJson, Global.PS.editorHistory, Global.PS.editorCurrentFilePath));
-        }
     }
 }

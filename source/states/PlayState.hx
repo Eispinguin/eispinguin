@@ -17,6 +17,7 @@
 
 package states;
 
+import objects.PowerUp;
 import flixel.system.FlxAssets.FlxGraphicAsset;
 import lime.math.Vector2;
 import flixel.graphics.FlxGraphic;
@@ -188,6 +189,9 @@ class PlayState extends FlxState
 				case "small_hazard":
 				    entities.add(new Hazard(placement.x, placement.y, 32, 32, "assets/images/objects/hazard/smallhazard.png"));
 
+				case "crystal":
+					entities.add(new PowerUp(placement.x, placement.y, "Crystal"));
+
 				default:
 					trace("Object unimplemented: " + placement.id);
 			}
@@ -243,8 +247,23 @@ class PlayState extends FlxState
 
 		if (Std.isOfType(entity, Hazard))
 		{
+			player.damagePlayer(-1);
 			(cast entity).touch();
-			player.killPlayer();
+		}
+
+
+		if (Std.isOfType(entity, PowerUp))
+		{
+			(cast entity).touch();
+			effectPlayer((cast entity).powerUpType);
+		}
+	}
+
+	function effectPlayer(type: String) {
+		// Controlling type
+        switch type {
+			case "Crystal":
+				player.switchPlayerState("Crystal");
 		}
 	}
 

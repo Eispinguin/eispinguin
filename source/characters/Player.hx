@@ -35,6 +35,8 @@ class Player extends EPSprite
     public var groundDeceleration:Float = 1100;
     public var jumpSpeed:Float = 500;
     public var jumpCutMultiplier:Float = 0.45;
+    public var health:Int = 1;
+    public var sizeMultiplier:Float = 1;
     var jumpWasHeld:Bool = false;
     var jumpCutApplied:Bool = false;
     var skidThreshold:Float = 150;
@@ -50,11 +52,13 @@ class Player extends EPSprite
     var coyoteTimer:Float = 0;
     var jumpBufferTimer:Float = 0;
     var skidTimer:Float = 0;
+    var invincibilityFramesTimer:Float = 0;
 
     // Times
     public var coyoteDuration:Float = 0.15;
     public var jumpBufferDuration:Float = 0.2;
     public var skidDuration:Float = 0.2;
+    public var invincibilityFramesDuration:Float = 2.0;
 
     // Direction
     public var moveDirection:Int = 0;
@@ -71,7 +75,7 @@ class Player extends EPSprite
         animation.add("jump", [10], 15.0, false);
         animation.add("skid", [11], 15.0, false);
 
-        setSize(8, standingHeight);
+        setSize(8 * sizeMultiplier, standingHeight);
         offset.set(4, 7);
 
         onGround = physics.isGrounded(this, 2);
@@ -90,6 +94,11 @@ class Player extends EPSprite
         if (skidTimer > 0)
         {
             skidTimer -= elapsed;
+        }
+
+        if (invincibilityFramesTimer > 0)
+        {
+            invincibilityFramesTimer -= elapsed;
         }
 
         // Movement below!
@@ -265,6 +274,52 @@ class Player extends EPSprite
         FlxG.resetState();
     }
 
+    // Damage player adds its argument to player's health so if you enter a positive number, player's health will increase
+    public function damagePlayer(damage: Int)
+    {
+        if (invincibilityFramesTimer > 0)
+        {
+            return;
+        }
+
+        health += damage;
+        invincibilityFramesTimer = invincibilityFramesDuration;
+
+        if (health <= 0)
+        {
+            killPlayer();
+        }
+        else if (damage < 0 && sizeMultiplier > 1)
+        {
+            switchPlayerState("Normal");
+        }
+    }
+
+    public function setHealthDirectly(targetHealth: Int)
+    {
+        health = targetHealth;
+
+        if (health <= 0)
+        {
+            killPlayer();
+        }
+    }
+
+    public function switchPlayerState(state: String) {
+        switch state {
+            case "Crystal":
+                this.sizeMultiplier = 2;
+                this.scale.set(2, 2);
+                this.setSize(16, 16);
+                this.setHealthDirectly(2);
+            case "Normal":
+                this.sizeMultiplier = 1;
+                this.scale.set(1,1);
+                this.setSize(8, 11);
+                this.setHealthDirectly(1);
+        }
+    }
+
     function setDucking(ducking:Bool)
     {
         if (isDucking == ducking)
@@ -276,7 +331,7 @@ class Player extends EPSprite
 
         if (ducking)
         {
-            setSize(8, duckingHeight);
+            setSize(8 * sizeMultiplier, duckingHeight * sizeMultiplier);
             offset.set(4, 14);
 
             y = feetY - duckingHeight;
@@ -292,7 +347,7 @@ class Player extends EPSprite
                 return;
             }
 
-            setSize(8, standingHeight);
+            setSize(8 * sizeMultiplier, standingHeight * sizeMultiplier);
             offset.set(4, 7);
 
             y = standingY;

@@ -14,6 +14,11 @@
             "id": "small_hazard",
             "name": "Small Hazard",
             "image": "assets/images/objects/hazard/smallhazard.png"
+        },
+        {
+            "id": "crystal",
+            "name": "Crystal",
+            "image": "assets/images/objects/powerup/crystal.png"
         }
     ]
 }
