@@ -17,6 +17,8 @@
 
 package;
 
+import sys.io.File;
+import haxe.Json;
 import flixel.FlxGame;
 import openfl.display.Sprite;
 import states.MainMenuState;
@@ -27,6 +29,8 @@ class Main extends Sprite
 	{
 		super();
 		Global.loadLevels();
+	    var json = Json.parse(File.getContent("assets/data/options.json"));
+		Localization.loadLanguage(Reflect.field(json, "languageFile"));
 		addChild(new FlxGame(0, 0, MainMenuState));
 	}
 }
