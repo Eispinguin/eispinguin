@@ -16,7 +16,7 @@ on:
 # A workflow run is made up of one or more jobs that can run sequentially or in parallel
 jobs:
   buildMac:
-    runs-on: macos-15
+    runs-on: macos-26
 
     steps:
       # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
