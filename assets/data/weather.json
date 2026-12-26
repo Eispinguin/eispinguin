@@ -1,0 +1,37 @@
+{
+    "weather": [
+        {
+            "id": "none",
+            "name": "None",
+            "particleTexture": "",
+	        "particleFrequency": "0",
+	        "minParticleVelocityX": "0",
+	        "minParticleVelocityY": "0",
+	        "maxParticleVelocityX": "0",
+	        "maxParticleVelocityY": "0",
+	        "particleQuantity": "0"
+        },
+        {
+            "id": "snow",
+            "name": "Snow",
+            "particleTexture": "assets/images/particles/snow.png",
+	        "particleFrequency": "0.08",
+	        "minParticleVelocityX": "-10",
+	        "minParticleVelocityY": "20",
+	        "maxParticleVelocityX": "50",
+	        "maxParticleVelocityY": "150",
+	        "particleQuantity": "100"
+        },
+        {
+            "id": "rain",
+            "name": "Rain",
+            "particleTexture": "assets/images/particles/rain.png",
+	        "particleFrequency": "0.01",
+	        "minParticleVelocityX": "100",
+	        "minParticleVelocityY": "50",
+	        "maxParticleVelocityX": "150",
+	        "maxParticleVelocityY": "300",
+	        "particleQuantity": "300"
+        }
+    ]
+}
