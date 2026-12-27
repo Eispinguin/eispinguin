@@ -16,7 +16,7 @@ on:
 # A workflow run is made up of one or more jobs that can run sequentially or in parallel
 jobs:
   buildMac:
-    runs-on: macos-26
+    runs-on: macos-15
 
     steps:
       # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
@@ -35,8 +35,11 @@ jobs:
           haxelib install flixel-addons
       - name: Compile
         run: haxelib run lime build mac
+      - name: Archive Artifact
+        run: tar -czvf eispinguin.tar.gz export/linux/bin
       - name: Publish Artifact
-        uses: actions/upload-artifact@v5.0.0
+        uses: actions/upload-artifact@v7.0.2
         with:
-          name: macBuild
-          path: export/macos/bin
+          name: eispinguin.tar.gz
+          path: eispinguin.tar.gz
+          archive: false
