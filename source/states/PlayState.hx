@@ -17,6 +17,7 @@
 
 package states;
 
+import editor.WeatherLibrary;
 import flixel.system.FlxAssets.FlxGraphicAsset;
 import lime.math.Vector2;
 import flixel.graphics.FlxGraphic;
@@ -61,13 +62,6 @@ class PlayState extends FlxState
 	public var editorPlaytest:Bool = false;
 	public var editorCurrentFilePath:Null<String>;
 	public var particleEmitter:FlxTypedEmitter<FlxParticle>;
-	public var particleTexture:FlxGraphic;
-	public var particleFrequency:Float;
-	public var minParticleVelocityX:Float;
-	public var minParticleVelocityY:Float;
-	public var maxParticleVelocityX:Float;
-	public var maxParticleVelocityY:Float;
-	public var particleQuantity:Int;
 	public var backgroundImage:FlxGraphicAsset;
 
 	var levelPath:String;
@@ -102,6 +96,7 @@ class PlayState extends FlxState
 
         var groundpieceLibrary = GroundPieceLibrary.load("assets/data/groundpieces.json");
 		var objectLibrary = LevelObjectLibrary.load("assets/data/objects.json");
+		var weatherLibrary = WeatherLibrary.load("assets/data/weather.json");
 		var json = editorPlaytestJson != null ? editorPlaytestJson : Assets.getText(levelPath);
 		var document = LevelDocument.fromJson(json);
 
@@ -126,52 +121,36 @@ class PlayState extends FlxState
 		    add(backdrop);
 		}
 
-
-
 		terrain.addPieces(pieces);
 		add(terrain.sprite);
 
 		terrainPhysics = new TerrainPhysics(terrain);
 
+        var weather;
+
+		try 
+		{
+		    weather = weatherLibrary.getById(document.getWeather());
+		}
+		catch (error:Dynamic) 
+		{
+			weather = null;
+		}
+
 		entities = new FlxTypedGroup<FlxObject>();
 
-		if (Global.levelWeather == "Rain" || Global.levelWeather == "Snow")
-		{
-		 if (Global.levelWeather == "Rain")
-		 {
-			particleTexture = fromAssetKey("assets/images/particles/rain.png",false, true);
-			particleFrequency = 0.01;
-			maxParticleVelocityX = 100;
-			minParticleVelocityX = 50;		
-			minParticleVelocityY = 150;
-			maxParticleVelocityY = 300;
-			particleQuantity = 300;
-		 }
-		 else if (Global.levelWeather == "Snow")
-		 {
-			particleTexture = fromAssetKey("assets/images/particles/snow.png",false, true);
-			particleFrequency = 0.08;
-			maxParticleVelocityX = -10;
-			minParticleVelocityX = 20;		
-			minParticleVelocityY = 50;
-			maxParticleVelocityY = 150;
-			particleQuantity = 100;
-		 } 
-         if (particleTexture != null)
+         if (weather != null && document.getWeather() != "none")
 		 {
 		 particleEmitter = new FlxTypedEmitter(0, -10, 400);
          particleEmitter.width = FlxG.width * 2.0;
          particleEmitter.launchMode = SQUARE;
-         particleEmitter.velocity.set(minParticleVelocityX, minParticleVelocityY, maxParticleVelocityX, maxParticleVelocityY);
+         particleEmitter.velocity.set(weather.minParticleVelocityX, weather.minParticleVelocityY, weather.maxParticleVelocityX, weather.maxParticleVelocityY);
          particleEmitter.lifespan.set(30.0, 40.0);
          add(particleEmitter);
 
-         particleEmitter.loadParticles(particleTexture, particleQuantity, 16, false, false);
-         particleEmitter.start(false, particleFrequency);
+         particleEmitter.loadParticles(weather.particleTexture, weather.particleQuantity, 16, false, false);
+         particleEmitter.start(false, weather.particleFrequency);
 		 }
-	    }
-
-
 
 		for (placement in document.objects)
 		{

@@ -62,6 +62,7 @@ class LevelEditorState extends FlxState
     var groundpieceLibrary:GroundPieceLibrary;
     var musicLibrary:MusicLibrary;
     var backgroundLibrary:BackgroundLibrary;
+    var weatherLibrary:WeatherLibrary;
 
     var history:EditorHistory;
 
@@ -138,7 +139,6 @@ class LevelEditorState extends FlxState
 
     var levelName:String = "";
     var levelAuthor:String = "";
-    var levelWeather:String = "";
 
     var backgroundImage:String = "";
 
@@ -174,6 +174,7 @@ class LevelEditorState extends FlxState
         musicLibrary = MusicLibrary.load("assets/data/music.json");
         objectLibrary = LevelObjectLibrary.load("assets/data/objects.json");
         backgroundLibrary = BackgroundLibrary.load("assets/data/backgrounds.json");
+        weatherLibrary = WeatherLibrary.load("assets/data/weather.json");
 
         var json = initialJson != null ? initialJson : Assets.getText(levelAssetPath);
 
@@ -187,6 +188,7 @@ class LevelEditorState extends FlxState
 
         selectedMusicIndex = musicLibrary.findOrAdd(document.music);
         selectedBackgroundIndex = backgroundLibrary.findOrAdd(document.backgroundImage);
+        selectedWeatherIndex = weatherLibrary.findIndex(document.getWeather());
 
         if (document.backgroundImage != null && document.backgroundImage != "")
 		{
@@ -385,12 +387,12 @@ class LevelEditorState extends FlxState
 
         if (FlxG.keys.justPressed.NUMPADEIGHT)
         {
-            cycleWeather(-1, 2);
+            cycleWeather(-1);
         }
 
         if (FlxG.keys.justPressed.NUMPADFIVE)
         {
-            cycleWeather(1, 2);
+            cycleWeather(1);
         }
 
         if (FlxG.keys.justPressed.O)
@@ -1050,17 +1052,30 @@ class LevelEditorState extends FlxState
         }
     }
 
-    function cycleWeather(direction:Int, particleTypes:Int)
+    function cycleWeather(direction:Int)
     {
+        var count = weatherLibrary.weatherTypes.length;
+
+        if (count == 0)
+        {
+            return;
+        }
+
         selectedWeatherIndex += direction;
-        if (selectedWeatherIndex > particleTypes)
+
+        if (selectedWeatherIndex < 0)
+        {
+            selectedWeatherIndex = count - 1;
+        }
+
+        if (selectedWeatherIndex >= count)
         {
             selectedWeatherIndex = 0;
         }
-        if (selectedWeatherIndex < 0)
-        {
-            selectedWeatherIndex = particleTypes;
-        }
+
+        document.setWeather(weatherLibrary.weatherTypes[selectedWeatherIndex].id);
+
+        commitEdit(false);
     }
 
         function cycleMusic(direction:Int)
@@ -1359,9 +1374,6 @@ class LevelEditorState extends FlxState
             var author = loadedDocument.getAuthor();
             levelAuthor = author;
 
-            var weather = loadedDocument.getWeather();
-            levelWeather = weather;
-
             var background = loadedDocument.getBackground();
             backgroundImage = background;
 
@@ -1379,19 +1391,6 @@ class LevelEditorState extends FlxState
                     insert(1, editorBackdrop);
 		            add(editorBackdrop);
                 }
-            }
-
-            if (levelWeather == "Snow")
-            {
-            selectedWeatherIndex = 1;
-            }
-            else if (levelWeather == "Rain")
-            {
-            selectedWeatherIndex = 2;
-            }
-            else
-            {
-            selectedWeatherIndex = 0;
             }
             
             updateWeatherLabel();
@@ -1502,7 +1501,6 @@ class LevelEditorState extends FlxState
         {
             document.setName(levelName);
             document.setAuthor(levelAuthor);
-            document.setWeather(levelWeather);
             document.setBackground(backgroundImage);
 
             var json = document.toJson();
@@ -1932,11 +1930,11 @@ class LevelEditorState extends FlxState
                 updateMusicLabel();
 
             case "weatherPrevious":
-                cycleWeather(-1, 2);
+                cycleWeather(-1);
                 updateWeatherLabel();
 
             case "weatherNext":
-                cycleWeather(1, 2);
+                cycleWeather(1);
                 updateWeatherLabel();
 
             case "backgroundPrevious":
@@ -1973,24 +1971,15 @@ class LevelEditorState extends FlxState
 
     function updateWeatherLabel()
     {
+        if (weatherLibrary.weatherTypes.length == 0
+            || selectedWeatherIndex < 0
+            || selectedWeatherIndex >= weatherLibrary.weatherTypes.length)
+        {
+            weatherLabel.text = "None";
+            return;
+        }
 
-    if (selectedWeatherIndex == 0)
-    {
-        levelWeather = "None";
-        weatherLabel.text = "None";
-    }
-    if (selectedWeatherIndex == 1)
-    {
-        levelWeather = "Snow";
-        weatherLabel.text = "Snow";
-    }
-    if (selectedWeatherIndex == 2)
-    {
-        levelWeather = "Rain";
-        weatherLabel.text = "Rain";
-    } 
-    document.setWeather(levelWeather);
-    
+        weatherLabel.text = weatherLibrary.weatherTypes[selectedWeatherIndex].name;
     }
 
     function handleGUIInput():Bool
