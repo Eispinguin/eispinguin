@@ -36,7 +36,7 @@ jobs:
       - name: Compile
         run: haxelib run lime build mac
       - name: Archive Artifact
-        run: tar -czvf eispinguin.tar.gz export/linux/bin
+        run: tar -czvf eispinguin.tar.gz export/macos/bin
       - name: Publish Artifact
         uses: actions/upload-artifact@v7.0.2
         with:
