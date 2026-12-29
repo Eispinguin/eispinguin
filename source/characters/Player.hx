@@ -18,17 +18,22 @@
 
 package characters;
 
+import flixel.input.keyboard.FlxKeyboard;
+import Settings.KeyBinding;
 import collision.TerrainPhysics;
 import editor.LevelEditorState;
 import eispinguin.EPSprite;
 import flixel.FlxG;
+import flixel.input.keyboard.FlxKey;
 
 class Player extends EPSprite
 {
     // Movement
-    public var duckKey = FlxG.keys.pressed.DOWN;
-    public var moveRightKey = FlxG.keys.pressed.RIGHT;
-    public var moveLeftKey = FlxG.keys.pressed.LEFT;
+    public var duckKey = FlxKey.fromString(KeyBinding.keyBindings["duck"]);
+    public var moveRightKey = FlxKey.fromString(KeyBinding.keyBindings["moveRight"]);
+    public var moveLeftKey = FlxKey.fromString(KeyBinding.keyBindings["moveLeft"]);
+    public var jumpKey = FlxKey.fromString(KeyBinding.keyBindings["jump"]);
+    public var jumpHeldKey = FlxKey.fromString(KeyBinding.keyBindings["jumpHeld"]);
     public var walkSpeed:Float = 200;
     public var duckWalkSpeed:Float = 100;
     public var groundAcceleration:Float = 900;
@@ -79,10 +84,6 @@ class Player extends EPSprite
 
     override public function updateMovement(elapsed:Float)
     {
-        duckKey = FlxG.keys.pressed.DOWN;
-        moveRightKey = FlxG.keys.pressed.RIGHT;
-        moveLeftKey = FlxG.keys.pressed.LEFT;
-
         super.updateMovement(elapsed);
 
         // Timers below!
@@ -101,14 +102,14 @@ class Player extends EPSprite
 
         moveDirection = 0;
 
-        if (moveLeftKey)
+        if (FlxG.keys.anyPressed([moveLeftKey]))
         {
             moveDirection = -1;
             faceDirection = -1;
             flipX = true;
         }
 
-        if (moveRightKey)
+        if (FlxG.keys.anyPressed([moveRightKey]))
         {
             moveDirection = 1;
             faceDirection = 1;
@@ -128,11 +129,11 @@ class Player extends EPSprite
 
         var touchingGround = physics.isGrounded(this, 2); // what
 
-        if (duckKey && touchingGround)
+        if (FlxG.keys.anyPressed([duckKey]) && touchingGround)
         {
             setDucking(true);
         }
-        else if (!duckKey && isDucking)
+        else if (!FlxG.keys.anyPressed([duckKey]) && isDucking)
         {
             setDucking(false);
         }
@@ -166,8 +167,8 @@ class Player extends EPSprite
             }
         }
 
-        var jumpHeld = FlxG.keys.pressed.SPACE;
-        var jumpPressed = FlxG.keys.justPressed.SPACE;
+        var jumpHeld:Bool = FlxG.keys.anyPressed([jumpHeldKey]);
+        var jumpPressed:Bool = FlxG.keys.anyJustPressed([jumpKey]);
 
         if (jumpPressed)
         {

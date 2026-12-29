@@ -1,0 +1,8 @@
+{
+            "languageFile": "assets/data/languages/english.json",
+            "moveRight": "Right",
+            "moveLeft": "Left",
+            "duck": "Down",
+            "jump": "Space",
+            "jumpHeld": "Space"
+}
