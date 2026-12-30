@@ -157,6 +157,12 @@
             "type": "transparent"
         },
         {
+            "id": "snowman",
+            "name": "Snowman",
+            "image": "assets/images/groundpieces/ice/snowman.png",
+            "type": "transparent"
+        },
+        {
             "id": "metal_big",
             "name": "Metal Block (Big)",
             "image": "assets/images/groundpieces/metal/bigblock.png",
