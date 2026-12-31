@@ -31,13 +31,13 @@ class Main extends Sprite
 	{
 		super();
 		try {
-		var json = Json.parse(Assets.getText("fssets/data/settings.json"));
+		var json = Json.parse(Assets.getText("assets/data/settings.json"));
 		Localization.loadLanguage(Reflect.field(json, "languageFile"));
 		KeyBinding.loadKeys("assets/data/settings.json");
 		}
 		catch(e: haxe.Exception)
 		{
-			trace("Failed to load settings file:" + e);
+			trace("Failed to load settings file: " + e);
 		}
 		Global.loadLevels();
 		addChild(new FlxGame(0, 0, MainMenuState));
