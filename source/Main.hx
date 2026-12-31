@@ -17,6 +17,10 @@
 
 package;
 
+import openfl.Assets;
+import Settings.KeyBinding;
+import haxe.Json;
+import Settings.Localization;
 import flixel.FlxGame;
 import openfl.display.Sprite;
 import states.MainMenuState;
@@ -26,6 +30,9 @@ class Main extends Sprite
 	public function new()
 	{
 		super();
+		var json = Json.parse(Assets.getText("assets/data/settings.json"));
+		Localization.loadLanguage(Reflect.field(json, "languageFile"));
+		KeyBinding.loadKeys("assets/data/settings.json");
 		Global.loadLevels();
 		addChild(new FlxGame(0, 0, MainMenuState));
 	}

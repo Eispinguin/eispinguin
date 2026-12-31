@@ -18,6 +18,7 @@
 
 package states;
 
+import Settings.Localization;
 import flixel.group.FlxGroup;
 import flixel.ui.FlxBar;
 import editor.LevelEditorState;
@@ -38,15 +39,26 @@ class MainMenuState extends FlxState
     var contributors:Array<String> = [];
     var currentSelected:Int = 0;
 
+    var dictionary = Localization.dictionary;
+
     override public function create()
     {
         super.create();
 
+        if (dictionary != null) {
         #if sys
-        options = ["Start Game", "Level Editor", "Credits", "Quit"];
+        options = [dictionary["play"], dictionary["editor"], dictionary["credits"], dictionary["quit"]];
+        #else
+        options = [dictionary["play"]];
+        #end
+        }
+        else {
+        #if sys
+        options = ["Start Game", "Level Editor", "Credits", "Quit", "Failed to load language file!!!"];
         #else
         options = ["Start Game"];
         #end
+        }
 
         FlxG.timeScale = 1.0;
 
