@@ -208,6 +208,7 @@ class PlayState extends FlxState
 		if (particleEmitter != null)
 		{
 			particleEmitter.x = FlxG.camera.scroll.x;
+			particleEmitter.y = FlxG.camera.scroll.y;
 		}
 		
 		FlxG.overlap(player, entities, collideEntities);
