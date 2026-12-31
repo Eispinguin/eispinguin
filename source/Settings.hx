@@ -22,35 +22,46 @@ class Localization {
 
     public static var dictionary:Map<String, String>;
 
-    public static function loadLanguage(languageFile:String) {
-        var json = sys.io.File.getContent(languageFile);
-        var root:DynamicAccess<Dynamic> = Json.parse(json);
-        dictionary = new Map<String, String>();
+        public static function loadLanguage(languageFile:String) {
+            try {
+            var json = sys.io.File.getContent(languageFile);
+            var root:DynamicAccess<Dynamic> = Json.parse(json);
+            dictionary = new Map<String, String>();
 
-        for (key => value in root)
-        {
-            if (Std.isOfType(value, String)) 
+            for (key => value in root)
             {
-                dictionary[key] = cast(value, String);
+                if (Std.isOfType(value, String)) 
+                {
+                    dictionary[key] = cast(value, String);
+                }
+            }
+            }
+            catch(e: haxe.Exception) {
+            trace("Failed to load language file: " + e);
             }
         }
-    }
+
 }
 
 class KeyBinding {
     public static var keyBindings:Map<String, String>;
 
-    public static function loadKeys(settingsFile:String) {
-        var json = sys.io.File.getContent(settingsFile);
-        var root:DynamicAccess<Dynamic> = Json.parse(json);
-        keyBindings = new Map<String, String>();
+         public static function loadKeys(settingsFile:String) {
+            try {
+            var json = sys.io.File.getContent(settingsFile);
+            var root:DynamicAccess<Dynamic> = Json.parse(json);
+            keyBindings = new Map<String, String>();
 
-        for (key => value in root)
-        {
-            if (Std.isOfType(value, String)) 
+            for (key => value in root)
             {
-                keyBindings[key] = cast(value, String);
+                if (Std.isOfType(value, String)) 
+                {
+                    keyBindings[key] = cast(value, String);
+                }
             }
         }
+        catch(e: haxe.Exception) {
+        trace("Failed to load keybindings: " + e);
+        }
     }
-    }
+}
