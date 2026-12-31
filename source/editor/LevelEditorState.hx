@@ -1501,7 +1501,6 @@ class LevelEditorState extends FlxState
         {
             document.setName(levelName);
             document.setAuthor(levelAuthor);
-            document.setBackground(backgroundImage);
 
             var json = document.toJson();
 
