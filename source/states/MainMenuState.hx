@@ -18,6 +18,8 @@
 
 package states;
 
+import openfl.filesystem.File;
+import haxe.Json;
 import Settings.Localization;
 import flixel.group.FlxGroup;
 import flixel.ui.FlxBar;
@@ -34,6 +36,9 @@ class MainMenuState extends FlxState
     var menuBox:FlxSprite;
     var logo:FlxSprite;
 
+    var settingsJson:Dynamic = Json.parse(sys.io.File.getContent("assets/data/settings.json"));
+    var menuBoxState:String = "Main Menu";
+
     var menuItems:FlxTypedGroup<FlxText>;
     var options:Array<String> = [];
     var contributors:Array<String> = [];
@@ -44,17 +49,17 @@ class MainMenuState extends FlxState
     override public function create()
     {
         super.create();
-
+        
         if (dictionary != null) {
         #if sys
-        options = [dictionary["play"], dictionary["editor"], dictionary["credits"], dictionary["quit"]];
+        options = [dictionary["play"], dictionary["editor"], dictionary["credits"], dictionary["settings"], dictionary["quit"]];
         #else
         options = [dictionary["play"]];
         #end
         }
         else {
         #if sys
-        options = ["Start Game", "Level Editor", "Credits", "Quit", "Failed to load language file!!!"];
+        options = ["Start Game", "Level Editor", "Credits", "Settings", "Quit", "Failed to load language file!!!"];
         #else
         options = ["Start Game"];
         #end
@@ -188,6 +193,58 @@ class MainMenuState extends FlxState
         updateVisuals();
     }
 
+    function changeOptions(options:Array<String>)
+    {
+        this.options = options;
+        menuItems.clear();
+
+        var paddingX:Int = 32;
+        var paddingY:Int = 16;
+        var itemSpacing:Int = 12;
+        var maxWidth:Float = 0;
+        var totalHeight:Float = 0;
+
+        for (i in 0...options.length)
+        {
+            var item = new FlxText(0, 0, 0, options[i], 16);
+            item.ID = i;
+            item.font = "assets/fonts/Arimo-Regular.ttf";
+            item.setBorderStyle(OUTLINE, 0xFF000000, 1);
+            item.antialiasing = true;
+
+            menuItems.add(item);
+
+            if (item.width > maxWidth)
+            {
+                maxWidth = item.width;
+            }
+
+            totalHeight += item.height;
+
+            if (i < options.length - 1)
+            {
+                totalHeight += itemSpacing;
+            }
+        }     
+
+        var boxWidth:Int = Math.ceil(maxWidth + (paddingX * 2));
+        var boxHeight:Int = Math.ceil(totalHeight + (paddingY * 2));
+
+        var currentY:Float = menuBox.y + paddingY;
+
+        menuItems.forEach(function(item:FlxText)
+        {
+            item.x = Math.round((menuBox.x + menuBox.width * 0.5) - item.width * 0.5);
+            item.y = Math.round(currentY);
+            item.font = "assets/fonts/Arimo-Regular.ttf";
+            item.setBorderStyle(OUTLINE, 0xFF000000, 1);
+
+            currentY += Math.ceil(item.height) + itemSpacing;
+        });
+
+        updateVisuals();
+    }
+
     function updateVisuals()
     {
         menuItems.forEach(function(item:FlxText)
@@ -203,9 +260,71 @@ class MainMenuState extends FlxState
         });
     }
 
+    function openMenu(state: String)
+    {
+        if (state == "Main Menu")
+        {
+        if (dictionary != null) {
+        #if sys
+        changeOptions([dictionary["play"], dictionary["editor"], dictionary["credits"], dictionary["settings"], dictionary["quit"]]);
+        #else
+        changeOptions([dictionary["play"]]);
+        #end
+        }
+        else {
+        #if sys
+        changeOptions(["Start Game", "Level Editor", "Credits", "Settings", "Quit", "Failed to load language file!!!"]);
+        #else
+        changeOptions(["Start Game"]);
+        #end
+        }
+        menuBoxState = "Main Menu";
+        }
+        else if (state == "Settings")
+        {
+            if(dictionary != null)
+            {
+            changeOptions([dictionary["language"], dictionary["back"]]);
+            }
+            else
+            {
+            changeOptions(["Language", "Back"]);
+            }
+            menuBoxState = "Settings";
+        }
+        else if (state == "Language")
+        {
+            if (dictionary != null)
+            {
+            changeOptions(["English", "Turkish", dictionary["back"]]);
+            }
+            else 
+            {
+            changeOptions(["English", "Turkish", "Back"]);
+            }
+            menuBoxState = "Language";
+        }
+    }
+
+    function setLanguage(languageFile:String)
+    {
+            settingsJson.languageFile = languageFile;
+
+            var updated = Json.stringify(settingsJson, null, "  ");
+            sys.io.File.saveContent("assets/data/settings.json", updated);
+
+            Localization.loadLanguage(Reflect.field(settingsJson, "languageFile"));
+            dictionary = Localization.dictionary;
+    }
+
     function selectOption()
     {
+        if (menuBoxState == "Main Menu")
+        {
         #if sys
+
+        openMenu("Main Menu");
+
         switch(currentSelected)
         {
             case 0:
@@ -214,12 +333,58 @@ class MainMenuState extends FlxState
                 FlxG.switchState(() -> new LevelEditorState("assets/data/levels/blank.json", "levels/level1.json"));
             case 2:
                 FlxG.switchState(() -> new CreditsState());
-                
             case 3:
+                openMenu("Settings");
+                currentSelected = 0;
+            case 4:
                 Sys.exit(0);
         }
+
         #else
         FlxG.switchState(() -> new PlayState());
         #end
+        }
+        // Settings state
+        else if (menuBoxState == "Settings")
+        {
+
+        openMenu("Settings");
+
+        switch(currentSelected)
+        {
+            case 0:
+                openMenu("Language");
+                currentSelected = 0;
+            case 1:
+                openMenu("Main Menu");
+                currentSelected = 0;
+        }
+
+        }
+
+        // Language state
+        else if (menuBoxState == "Language")
+        {
+
+        openMenu("Language");
+          
+        switch(currentSelected)
+        {
+            // English
+            case 0:
+            setLanguage("assets/data/languages/english.json");
+            currentSelected = 0;
+
+            // Turkish
+            case 1:
+            setLanguage("assets/data/languages/turkish.json");
+            currentSelected = 0;
+
+            case 2:
+            openMenu("Settings");
+            currentSelected = 0;
+        }
+
+        }
     }
 }
