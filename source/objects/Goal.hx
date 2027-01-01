@@ -18,6 +18,7 @@
 
 package objects;
 
+import states.CreditsState;
 import editor.LevelEditorState;
 import flixel.FlxG;
 import flixel.FlxSprite;
@@ -55,7 +56,11 @@ class Goal extends FlxSprite
 
         if (Global.currentLevel >= Global.levels.length)
         {
-            FlxG.switchState(MainMenuState.new);
+            if (FlxG.sound.music != null)
+            {
+                FlxG.sound.music.stop();
+            }
+            FlxG.switchState(CreditsState.new);
         }
         else
         {

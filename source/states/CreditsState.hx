@@ -28,16 +28,6 @@ class CreditsState extends FlxState
 
         Berkay Aziz Sen - Coding
 
-        Discover Haxeflixel - Book / PDF - Original
-        Code
-
-        CNE-Flixel - HaxeFlixel fork that had
-        the original version of the
-        makeSolidGraphic function that I put
-        in the VPBSprite.hx thing
-
-
-
         Press Space to play.
         Press ESC to return.", 8);
         creditsText.setFormat(null, 8, FlxColor.WHITE, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
