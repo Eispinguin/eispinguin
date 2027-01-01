@@ -2,5 +2,8 @@
     "play": "Oyunu Başlat",
     "editor": "Seviye Düzenleyicisi",
     "credits": "Katkı Sağlayanlar",
-    "quit": "Oyundan Çık"
+    "settings": "Ayarlar",
+    "quit": "Oyundan Çık",
+    "language": "Dil",
+    "back": "Geri"
 }

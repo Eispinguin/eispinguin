@@ -2,5 +2,8 @@
     "play": "Start Game",
     "editor": "Level Editor",
     "credits": "Credits",
-    "quit": "Quit"
+    "settings": "Settings",
+    "quit": "Quit",
+    "language": "Language",
+    "back": "Back"
 }
