@@ -34,10 +34,6 @@ import openfl.display.BitmapData;
 import openfl.geom.Rectangle;
 import states.PlayState;
 import util.GroundPieceDefinition;
-#if sys
-import sys.io.File;
-import sys.FileSystem;
-#end
 import flixel.addons.display.FlxBackdrop;
 import flixel.graphics.FlxGraphic.fromAssetKey;
 
@@ -1357,7 +1353,7 @@ class LevelEditorState extends FlxState
             trace("File browser is not supported on this platform!");
         }
         #else
-        trace("Opening files from a path requires a desktop build! How did you even get here?");
+        trace("Opening files from a path is unavailable on this platform! How did you even get here?");
         #end
     }
 
@@ -1492,7 +1488,7 @@ class LevelEditorState extends FlxState
             trace("File browser is not supported on this platform!");
         }
         #else
-        trace("File saving requires a desktop build! How did you even get here?");
+        trace("File saving is unavailable on this platform! How did you even get here?");
         #end
     }
 
@@ -1521,7 +1517,7 @@ class LevelEditorState extends FlxState
             trace("Failed to save level: " + path + ": " + error);
         }
         #else
-        trace("File saving requires a desktop build! How did you even get here?");
+        trace("File saving is unavailable on this platform! How did you even get here?");
         #end
     }
 

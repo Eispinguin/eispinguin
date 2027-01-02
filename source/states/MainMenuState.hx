@@ -18,11 +18,8 @@
 
 package states;
 
-import openfl.filesystem.File;
 import haxe.Json;
 import Settings.Localization;
-import flixel.group.FlxGroup;
-import flixel.ui.FlxBar;
 import editor.LevelEditorState;
 import flixel.FlxG;
 import flixel.FlxSprite;
@@ -36,7 +33,9 @@ class MainMenuState extends FlxState
     var menuBox:FlxSprite;
     var logo:FlxSprite;
 
+    #if sys
     var settingsJson:Dynamic = Json.parse(sys.io.File.getContent("assets/data/settings.json"));
+    #end
     var menuBoxState:String = "Main Menu";
 
     var menuItems:FlxTypedGroup<FlxText>;
@@ -225,10 +224,7 @@ class MainMenuState extends FlxState
             {
                 totalHeight += itemSpacing;
             }
-        }     
-
-        var boxWidth:Int = Math.ceil(maxWidth + (paddingX * 2));
-        var boxHeight:Int = Math.ceil(totalHeight + (paddingY * 2));
+        }
 
         var currentY:Float = menuBox.y + paddingY;
 
@@ -264,21 +260,21 @@ class MainMenuState extends FlxState
     {
         if (state == "Main Menu")
         {
-        if (dictionary != null) {
-        #if sys
-        changeOptions([dictionary["play"], dictionary["editor"], dictionary["credits"], dictionary["settings"], dictionary["quit"]]);
-        #else
-        changeOptions([dictionary["play"]]);
-        #end
-        }
-        else {
-        #if sys
-        changeOptions(["Start Game", "Level Editor", "Credits", "Settings", "Quit", "Failed to load language file!!!"]);
-        #else
-        changeOptions(["Start Game"]);
-        #end
-        }
-        menuBoxState = "Main Menu";
+            if (dictionary != null) {
+            #if sys
+            changeOptions([dictionary["play"], dictionary["editor"], dictionary["credits"], dictionary["settings"], dictionary["quit"]]);
+            #else
+            changeOptions([dictionary["play"]]);
+            #end
+            }
+            else {
+            #if sys
+            changeOptions(["Start Game", "Level Editor", "Credits", "Settings", "Quit", "Failed to load language file!!!"]);
+            #else
+            changeOptions(["Start Game"]);
+            #end
+            }
+            menuBoxState = "Main Menu";
         }
         else if (state == "Settings")
         {
@@ -308,41 +304,44 @@ class MainMenuState extends FlxState
 
     function setLanguage(languageFile:String)
     {
-            settingsJson.languageFile = languageFile;
+        #if sys
+        settingsJson.languageFile = languageFile;
 
-            var updated = Json.stringify(settingsJson, null, "  ");
-            sys.io.File.saveContent("assets/data/settings.json", updated);
+        var updated = Json.stringify(settingsJson, null, "  ");
+        sys.io.File.saveContent("assets/data/settings.json", updated);
 
-            Localization.loadLanguage(Reflect.field(settingsJson, "languageFile"));
-            dictionary = Localization.dictionary;
+        Localization.loadLanguage(Reflect.field(settingsJson, "languageFile"));
+        dictionary = Localization.dictionary;
+        #else
+        trace("Setting language is not available for this platform!");
+        #end
     }
 
     function selectOption()
     {
         if (menuBoxState == "Main Menu")
         {
-        #if sys
+            #if sys
+            openMenu("Main Menu");
 
-        openMenu("Main Menu");
+            switch(currentSelected)
+            {
+                case 0:
+                    FlxG.switchState(() -> new PlayState());
+                case 1:
+                    FlxG.switchState(() -> new LevelEditorState("assets/data/levels/blank.json", "levels/level1.json"));
+                case 2:
+                    FlxG.switchState(() -> new CreditsState());
+                case 3:
+                    openMenu("Settings");
+                    currentSelected = 0;
+                case 4:
+                    Sys.exit(0);
+            }
 
-        switch(currentSelected)
-        {
-            case 0:
-                FlxG.switchState(() -> new PlayState());
-            case 1:
-                FlxG.switchState(() -> new LevelEditorState("assets/data/levels/blank.json", "levels/level1.json"));
-            case 2:
-                FlxG.switchState(() -> new CreditsState());
-            case 3:
-                openMenu("Settings");
-                currentSelected = 0;
-            case 4:
-                Sys.exit(0);
-        }
-
-        #else
-        FlxG.switchState(() -> new PlayState());
-        #end
+            #else
+            FlxG.switchState(() -> new PlayState());
+            #end
         }
         // Settings state
         else if (menuBoxState == "Settings")
@@ -365,26 +364,24 @@ class MainMenuState extends FlxState
         // Language state
         else if (menuBoxState == "Language")
         {
+            openMenu("Language");
+            
+            switch(currentSelected)
+            {
+                // English
+                case 0:
+                setLanguage("assets/data/languages/english.json");
+                currentSelected = 0;
 
-        openMenu("Language");
-          
-        switch(currentSelected)
-        {
-            // English
-            case 0:
-            setLanguage("assets/data/languages/english.json");
-            currentSelected = 0;
+                // Turkish
+                case 1:
+                setLanguage("assets/data/languages/turkish.json");
+                currentSelected = 0;
 
-            // Turkish
-            case 1:
-            setLanguage("assets/data/languages/turkish.json");
-            currentSelected = 0;
-
-            case 2:
-            openMenu("Settings");
-            currentSelected = 0;
-        }
-
+                case 2:
+                openMenu("Settings");
+                currentSelected = 0;
+            }
         }
     }
 }

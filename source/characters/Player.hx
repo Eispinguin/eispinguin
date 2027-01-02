@@ -18,7 +18,6 @@
 
 package characters;
 
-import flixel.input.keyboard.FlxKeyboard;
 import Settings.KeyBinding;
 import collision.TerrainPhysics;
 import editor.LevelEditorState;
@@ -28,12 +27,21 @@ import flixel.input.keyboard.FlxKey;
 
 class Player extends EPSprite
 {
-    // Movement
+    // Movement Keys
+    #if sys
     public var duckKey = FlxKey.fromString(KeyBinding.keyBindings["duck"]);
     public var moveRightKey = FlxKey.fromString(KeyBinding.keyBindings["moveRight"]);
     public var moveLeftKey = FlxKey.fromString(KeyBinding.keyBindings["moveLeft"]);
     public var jumpKey = FlxKey.fromString(KeyBinding.keyBindings["jump"]);
     public var jumpHeldKey = FlxKey.fromString(KeyBinding.keyBindings["jumpHeld"]);
+    #else
+    public var duckKey = FlxKey.DOWN;
+    public var moveRightKey = FlxKey.RIGHT;
+    public var moveLeftKey = FlxKey.LEFT;
+    public var jumpKey = FlxKey.SPACE;
+    public var jumpHeldKey = FlxKey.SPACE;
+    #end
+    // Movement
     public var walkSpeed:Float = 200;
     public var duckWalkSpeed:Float = 100;
     public var groundAcceleration:Float = 900;

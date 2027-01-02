@@ -18,12 +18,15 @@
 import haxe.DynamicAccess;
 import haxe.Json;
 
-class Localization {
-
+class Localization 
+{
     public static var dictionary:Map<String, String>;
 
-        public static function loadLanguage(languageFile:String) {
-            try {
+    public static function loadLanguage(languageFile:String) 
+    {
+        try 
+        {
+            #if sys
             var json = sys.io.File.getContent(languageFile);
             var root:DynamicAccess<Dynamic> = Json.parse(json);
             dictionary = new Map<String, String>();
@@ -35,33 +38,44 @@ class Localization {
                     dictionary[key] = cast(value, String);
                 }
             }
-            }
-            catch(e: haxe.Exception) {
-            trace("Failed to load language file: " + e);
-            }
+            #else
+            trace("Language loading is unavailable on this platform!");
+            #end
         }
-
+        catch(e: haxe.Exception) 
+        {
+            trace("Failed to load language file: " + e);
+        }
+    }
 }
 
-class KeyBinding {
+class KeyBinding 
+{
     public static var keyBindings:Map<String, String>;
 
-         public static function loadKeys(settingsFile:String) {
-            try {
-            var json = sys.io.File.getContent(settingsFile);
-            var root:DynamicAccess<Dynamic> = Json.parse(json);
-            keyBindings = new Map<String, String>();
-
-            for (key => value in root)
+        public static function loadKeys(settingsFile:String) 
+        {
+            try 
             {
-                if (Std.isOfType(value, String)) 
+                #if sys
+                var json = sys.io.File.getContent(settingsFile);
+                var root:DynamicAccess<Dynamic> = Json.parse(json);
+                keyBindings = new Map<String, String>();
+
+                for (key => value in root)
                 {
-                    keyBindings[key] = cast(value, String);
+                    if (Std.isOfType(value, String)) 
+                    {
+                        keyBindings[key] = cast(value, String);
+                    }
                 }
+                #else
+                trace("Loading key bindings is unavailable on this platform!");
+                #end
             }
-        }
-        catch(e: haxe.Exception) {
-        trace("Failed to load keybindings: " + e);
-        }
+            catch(e: haxe.Exception) 
+            {
+                trace("Failed to load keybindings: " + e);
+            }
     }
 }
