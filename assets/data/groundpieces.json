@@ -127,6 +127,36 @@
             "type": "ground"
         },
         {
+            "id": "snowground",
+            "name": "Deep Snow",
+            "image": "assets/images/groundpieces/ice/snow_ground.png",
+            "type": "ground"
+        },
+        {
+            "id": "snowground-even",
+            "name": "Deep Snow (Even)",
+            "image": "assets/images/groundpieces/ice/snow_ground-even.png",
+            "type": "ground"
+        },
+        {
+            "id": "snowground-slope",
+            "name": "Deep Snow (Slope)",
+            "image": "assets/images/groundpieces/ice/snow_ground-slope.png",
+            "type": "ground"
+        },
+        {
+            "id": "snowground-slopeflip",
+            "name": "Deep Snow (Slope) (Flipped)",
+            "image": "assets/images/groundpieces/ice/snow_ground-slope-flip.png",
+            "type": "ground"
+        },
+        {
+            "id": "snow-ground",
+            "name": "Deep Snow",
+            "image": "assets/images/groundpieces/ice/snow_ground.png",
+            "type": "ground"
+        },
+        {
             "id": "grass1",
             "name": "Grass 1",
             "image": "assets/images/groundpieces/ice/grass1.png",
