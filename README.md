@@ -4,6 +4,9 @@ A penguin sees a UFO go over his home and wants to investigate.
 
 The name translates to "Ice Penguin" from German to English.
 
+## Inspirations
+Eispinguin was inspired by Pingus and SuperTux, specifically with the art style of Pingus and the gameplay of SuperTux.
+
 ## Documentation
 - `README.md` (This file) - General information and building tutorial
 - `levelediting.md` - Level editing information (Doesn't exist yet, but will in the future)
