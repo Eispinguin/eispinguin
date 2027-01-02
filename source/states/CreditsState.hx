@@ -21,8 +21,9 @@ class CreditsState extends FlxState
         bg.loadGraphic("assets/images/background/eispi_walk.png", false);
         add(bg);
         
-        creditsText = new FlxText(-12, 240, 256, "
-        Vaesea - Coding, Level, Art
+        #if sys
+        creditsText = new FlxText(-12, 240, 256,
+        "Vaesea - Coding, Level, Art
 
         AnatolyStev - Coding
 
@@ -30,6 +31,16 @@ class CreditsState extends FlxState
 
         Press Space to play.
         Press ESC to return.", 8);
+        #else
+        creditsText = new FlxText(-12, 240, 256,
+        "Vaesea - Coding, Level, Art
+
+        AnatolyStev - Coding
+
+        Berkay Aziz Sen - Coding
+
+        Press ESC to return.", 8);
+        #end
         creditsText.setFormat(null, 8, FlxColor.WHITE, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
         creditsText.borderSize = 1.25;
         creditsText.moves = true;
@@ -41,10 +52,12 @@ class CreditsState extends FlxState
     {
         super.update(elapsed);
 
+        #if sys
         if (FlxG.keys.justPressed.SPACE)
         {
             FlxG.switchState(() -> new PlayState()); // Switch State
         }
+        #end
 
         if (FlxG.keys.justPressed.ESCAPE)
 		{
