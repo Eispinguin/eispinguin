@@ -34,8 +34,10 @@ import openfl.display.BitmapData;
 import openfl.geom.Rectangle;
 import states.PlayState;
 import util.GroundPieceDefinition;
+#if sys
 import sys.io.File;
 import sys.FileSystem;
+#end
 import flixel.addons.display.FlxBackdrop;
 import flixel.graphics.FlxGraphic.fromAssetKey;
 
